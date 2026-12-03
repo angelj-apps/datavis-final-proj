@@ -1,0 +1,1538 @@
+{
+  "collected_at": "2026-11-04T13:58:20.367113-05:00",
+  "source": "https://gateway.polymarket.us",
+  "platform": "polymarket_us",
+  "window": {
+    "start": "2026-10-26T00:00:00-04:00",
+    "end": "2026-11-04T12:00:00-05:00",
+    "timezone": "America/New_York",
+    "fixed_interval": "INTERVAL_1M",
+    "fidelity_minutes": 180
+  },
+  "candidate_count": 2,
+  "point_count": 152,
+  "error_count": 0,
+  "errors": [],
+  "points": [
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.65,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.66,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.68,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T02:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T05:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T08:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T11:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T14:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T17:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T20:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T23:00:00-04:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T01:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T04:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T07:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T10:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.7,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T13:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T16:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.69,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T19:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.72,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T22:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T01:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.75,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T04:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.75,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T07:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.75,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T10:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.76,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T13:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T16:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.72,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T19:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T22:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T01:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T04:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.74,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T07:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.72,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T10:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.71,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T13:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.75,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T16:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.81,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T19:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 0.99,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T22:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 1.0,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T01:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 1.0,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T04:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 1.0,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T07:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 1.0,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T10:00:00-05:00",
+      "politician": "James Talarico",
+      "party": "D",
+      "odds": 1.0,
+      "market_volume": 33923393.59,
+      "market_slug": "ewc-usse-tx-2026-11-03-dem"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.37,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-26T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.36,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.36,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.36,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-27T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.35,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.34,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.33,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.33,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.33,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-28T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.33,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-29T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.31,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-30T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T02:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T05:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T08:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T11:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T14:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T17:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T20:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-10-31T23:00:00-04:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.31,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T01:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T04:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T07:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T10:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T13:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T16:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.32,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T19:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.29,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-01T22:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T01:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T04:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.25,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T07:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.25,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T10:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.26,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T13:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T16:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.29,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T19:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-02T22:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T01:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T04:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T07:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.29,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T10:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.3,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T13:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.27,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T16:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.2,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T19:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.02,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-03T22:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.0,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T01:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.0,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T04:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.0,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T07:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.0,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    },
+    {
+      "state": "Texas",
+      "race": "senate",
+      "timestamp": "2026-11-04T10:00:00-05:00",
+      "politician": "Ken Paxton",
+      "party": "R",
+      "odds": 0.0,
+      "market_volume": 57730051.0,
+      "market_slug": "ewc-usse-tx-2026-11-03-rep"
+    }
+  ]
+}
