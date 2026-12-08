@@ -3,7 +3,7 @@ Collect Polymarket US House district odds over time.
 
 Same window and resolution as the Senate collector:
   2026-10-26 00:00 → 2026-11-04 12:00 America/New_York
-  INTERVAL_1M / fidelity=180
+  INTERVAL_ALL / fidelity=180
 
 Each row uses `state` as the district code (e.g. AL-01) so the viz
 can key races the same way it keys Senate states.
@@ -11,6 +11,12 @@ can key races the same way it keys Senate states.
 Examples:
   python collect_house_history.py
   python collect_house_history.py --districts AZ-01,CA-13 --csv
+
+Ran following command to filter for only races in our dataset.
+    python3 collect_house_history.py --districts 'IA-02,KY-06,MI-04,
+    MI-07,MT-01,NC-01,NY-17, OH-07,PA-08,TX-15,TX-35,VA-01'  
+    
+
 """
 
 from __future__ import annotations
@@ -214,7 +220,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="",
         help="Comma-separated filter, e.g. AZ-01,CA-13",
     )
-    parser.add_argument("--interval", default="INTERVAL_1M")
+    parser.add_argument("--interval", default="INTERVAL_ALL")
     parser.add_argument("--fidelity", type=int, default=180)
     parser.add_argument("--sleep", type=float, default=0.02)
     parser.add_argument("--indent", type=int, default=0)
