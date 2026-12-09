@@ -6,7 +6,6 @@ const ODDS_URLS = [
 ];
 const HEADLINE_URLS = [
   "../data/headlines.json",
-  "../data/house_headlines.json",
 ];
 
 const PARTY_COLOR = {
@@ -132,6 +131,7 @@ const els = {
 const state = {
   points: [],
   races: [],
+  silver: [],
   selected: null,
   selectedDay: null, // Date at local noon proxy; compared via day key
   headlines: null, // full payload races map
@@ -284,6 +284,10 @@ function seriesForRace(raceKey) {
   });
 }
 
+function hasHeadlines(raceKey) {
+  return state.races.find((race) => race.key === raceKey)?.chamber === "senate";
+}
+
 function setHeadlinesOpen(open) {
   els.workspace.classList.toggle("is-open", open);
   els.headlinesPanel.setAttribute("aria-hidden", open ? "false" : "true");
@@ -307,9 +311,11 @@ function closeHeadlines() {
 }
 
 function showHeadlinesForDay(dayDate) {
+  const raceKey = state.selected;
+  if (!hasHeadlines(raceKey)) return;
+
   state.selectedDay = dayDate;
   const key = toDayKey(dayDate);
-  const raceKey = state.selected;
   const cell = state.headlines?.[raceKey]?.[key];
   const wasOpen = els.workspace.classList.contains("is-open");
 
@@ -319,9 +325,12 @@ function showHeadlinesForDay(dayDate) {
   els.headlinesList.innerHTML = "";
 
   if (!cell || !(cell.headlines || []).length) {
-    els.headlinesQuery.textContent = cell?.query
-      ? `Search: ${cell.query}`
-      : "No pre-collected headlines for this day yet.";
+    if (cell?.query) {
+      els.headlinesQuery.textContent = `Search: ${cell.query}`;
+      els.headlinesQuery.appendChild(document.createElement("br"));
+    } else {
+      els.headlinesQuery.textContent = "No pre-collected headlines for this day yet.";
+    }
     els.headlinesEmpty.hidden = false;
     els.headlinesEmpty.textContent = state.headlines
       ? "No headlines found for this race/day (or still under the 4-item target)."
@@ -329,7 +338,8 @@ function showHeadlinesForDay(dayDate) {
   } else {
     els.headlinesEmpty.hidden = true;
     const chamberWord = raceMeta?.chamber === "house" ? "House" : "Senate";
-    els.headlinesQuery.textContent = `Search: ${cell.query || `${chamberWord} ${raceKey}`}`;
+    els.headlinesQuery.textContent = `\nSearch:\n\u00a0\u00a0\u00a0"${cell.query || `${chamberWord} ${raceKey}`}"`;
+    els.headlinesQuery.appendChild(document.createElement("br"));
 
     for (const h of cell.headlines.slice(0, 5)) {
       const li = document.createElement("li");
@@ -352,9 +362,17 @@ function showHeadlinesForDay(dayDate) {
   else afterLayout(redraw);
 }
 
-function renderChart(raceKey) {
+function renderChart(raceKey, silver = state.silver) {
   const series = seriesForRace(raceKey);
   renderLegend(series);
+  // will use last name of Dem politician as key to find 
+  // corresponding probability in silver_bulletin.csv
+  const d_lastname = series[0].politician.split(" ")[1];
+  console.log(d_lastname);
+
+  const silver_race = silver.filter((d) =>
+  d.d_name.includes(d_lastname), 
+);
 
   els.chart.innerHTML = "";
   if (!series.length) {
@@ -428,6 +446,20 @@ function renderChart(raceKey) {
     .y((d) => y(d.odds))
     .curve(d3.curveMonotoneX);
 
+  const sline = d3.line()
+    .defined((d) => d.d_prob != null)
+    .x((d) => x(d.date))
+    .y((d) => y(d.d_prob))
+    .curve(d3.curveMonotoneX);
+
+  g.append("path")
+    .datum(silver_race)
+    .attr("class", "candidate-line")
+    .attr("stroke", partyColor("D"))
+    .attr("stroke", "#6affad")
+    .attr("d", sline);
+
+
   const lines = g.append("g").attr("class", "lines");
 
   lines
@@ -437,6 +469,8 @@ function renderChart(raceKey) {
     .attr("class", "candidate-line")
     .attr("stroke", (d) => partyColor(d.party))
     .attr("d", (d) => line(d.values));
+
+   
 
   lines
     .selectAll("g.dots")
@@ -508,6 +542,9 @@ function renderChart(raceKey) {
   function showTooltip(event, day) {
     const rows = oddsForDay(series, day);
     if (!rows.length) return;
+    const headlineCta = hasHeadlines(raceKey)
+      ? '<div class="cta">Click to view news headlines</div>'
+      : "";
 
     placeGuide(day, {
       pinned:
@@ -517,7 +554,7 @@ function renderChart(raceKey) {
 
     els.tooltip.innerHTML = `
       <div class="when">${dayLabelFormat(day)}</div>
-      <div class="cta">Click to view news headlines</div>
+      ${headlineCta}
       ${rows
         .map(
           (r) => `
@@ -568,13 +605,14 @@ function renderChart(raceKey) {
       const day = calendarDay(x.invert(mx));
       // pin using the same day/anchor as the hover guide
       placeGuide(day, { pinned: true });
-      showHeadlinesForDay(day);
+      if (hasHeadlines(raceKey)) showHeadlinesForDay(day);
     });
 }
 
 function onResize() {
   if (state.selected) renderChart(state.selected);
 }
+
 
 async function main() {
   setStatus("Loading Polymarket US Senate odds…");
@@ -588,6 +626,19 @@ async function main() {
     if (!oddsLoaded.length) {
       throw new Error("No odds files loaded");
     }
+
+    state.silver = await d3.csv("../data/silver_bulletin.csv", d=> ({
+      date: parseTime(d.date),
+      id: d.id,
+      chamber: d.group,
+      d_name: d.cand_D,
+      r_name: d.cand_R,
+      d_prob: +Math.round(10 * d.avg_D) / 1000,
+      r_prob: +Math.round(10 * d.avg_R) / 1000,
+    }));
+    
+  
+  
     state.points = oddsLoaded.flatMap((payload) => payload.points || []);
     state.races = buildRaceIndex(state.points);
     state.headlines = {};
@@ -618,7 +669,11 @@ async function main() {
     els.raceSelect.addEventListener("change", () => {
       state.selected = els.raceSelect.value;
       if (state.selectedDay) {
-        showHeadlinesForDay(state.selectedDay);
+        if (hasHeadlines(state.selected)) {
+          showHeadlinesForDay(state.selectedDay);
+        } else {
+          closeHeadlines();
+        }
       } else {
         renderChart(state.selected);
       }
