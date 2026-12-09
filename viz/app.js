@@ -6,7 +6,6 @@ const ODDS_URLS = [
 ];
 const HEADLINE_URLS = [
   "../data/headlines.json",
-  "../data/house_headlines.json",
 ];
 
 const PARTY_COLOR = {
@@ -284,6 +283,10 @@ function seriesForRace(raceKey) {
   });
 }
 
+function hasHeadlines(raceKey) {
+  return state.races.find((race) => race.key === raceKey)?.chamber === "senate";
+}
+
 function setHeadlinesOpen(open) {
   els.workspace.classList.toggle("is-open", open);
   els.headlinesPanel.setAttribute("aria-hidden", open ? "false" : "true");
@@ -307,9 +310,11 @@ function closeHeadlines() {
 }
 
 function showHeadlinesForDay(dayDate) {
+  const raceKey = state.selected;
+  if (!hasHeadlines(raceKey)) return;
+
   state.selectedDay = dayDate;
   const key = toDayKey(dayDate);
-  const raceKey = state.selected;
   const cell = state.headlines?.[raceKey]?.[key];
   const wasOpen = els.workspace.classList.contains("is-open");
 
@@ -319,9 +324,12 @@ function showHeadlinesForDay(dayDate) {
   els.headlinesList.innerHTML = "";
 
   if (!cell || !(cell.headlines || []).length) {
-    els.headlinesQuery.textContent = cell?.query
-      ? `Search: ${cell.query}`
-      : "No pre-collected headlines for this day yet.";
+    if (cell?.query) {
+      els.headlinesQuery.textContent = `Search: ${cell.query}`;
+      els.headlinesQuery.appendChild(document.createElement("br"));
+    } else {
+      els.headlinesQuery.textContent = "No pre-collected headlines for this day yet.";
+    }
     els.headlinesEmpty.hidden = false;
     els.headlinesEmpty.textContent = state.headlines
       ? "No headlines found for this race/day (or still under the 4-item target)."
@@ -329,7 +337,8 @@ function showHeadlinesForDay(dayDate) {
   } else {
     els.headlinesEmpty.hidden = true;
     const chamberWord = raceMeta?.chamber === "house" ? "House" : "Senate";
-    els.headlinesQuery.textContent = `Search: ${cell.query || `${chamberWord} ${raceKey}`}`;
+    els.headlinesQuery.textContent = `\nSearch:\n\u00a0\u00a0\u00a0"${cell.query || `${chamberWord} ${raceKey}`}"`;
+    els.headlinesQuery.appendChild(document.createElement("br"));
 
     for (const h of cell.headlines.slice(0, 5)) {
       const li = document.createElement("li");
@@ -508,6 +517,9 @@ function renderChart(raceKey) {
   function showTooltip(event, day) {
     const rows = oddsForDay(series, day);
     if (!rows.length) return;
+    const headlineCta = hasHeadlines(raceKey)
+      ? '<div class="cta">Click to view news headlines</div>'
+      : "";
 
     placeGuide(day, {
       pinned:
@@ -517,7 +529,7 @@ function renderChart(raceKey) {
 
     els.tooltip.innerHTML = `
       <div class="when">${dayLabelFormat(day)}</div>
-      <div class="cta">Click to view news headlines</div>
+      ${headlineCta}
       ${rows
         .map(
           (r) => `
@@ -568,7 +580,7 @@ function renderChart(raceKey) {
       const day = calendarDay(x.invert(mx));
       // pin using the same day/anchor as the hover guide
       placeGuide(day, { pinned: true });
-      showHeadlinesForDay(day);
+      if (hasHeadlines(raceKey)) showHeadlinesForDay(day);
     });
 }
 
@@ -618,7 +630,11 @@ async function main() {
     els.raceSelect.addEventListener("change", () => {
       state.selected = els.raceSelect.value;
       if (state.selectedDay) {
-        showHeadlinesForDay(state.selectedDay);
+        if (hasHeadlines(state.selected)) {
+          showHeadlinesForDay(state.selectedDay);
+        } else {
+          closeHeadlines();
+        }
       } else {
         renderChart(state.selected);
       }

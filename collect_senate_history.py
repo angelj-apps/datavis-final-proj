@@ -3,7 +3,7 @@ Collect Polymarket US Senate candidate odds over time.
 
 Uses only https://gateway.polymarket.us (not polymarket.com).
 
-Default window: 2026-10-26 00:00 → 2026-11-04 12:00 America/New_York
+Default window: 2026-09-01 00:00 → 2026-11-04 12:00 America/New_York
 Default resolution: INTERVAL_1M / fidelity=180 (~3-hour points), filtered to window.
 
 Examples:
@@ -38,7 +38,7 @@ from polymarket_us import (
 )
 
 ET = ZoneInfo("America/New_York")
-DEFAULT_START = datetime(2026, 10, 26, 0, 0, tzinfo=ET)
+DEFAULT_START = datetime(2026, 9, 1, 0, 0, tzinfo=ET)
 DEFAULT_END = datetime(2026, 11, 4, 12, 0, tzinfo=ET)
 
 

@@ -2,7 +2,7 @@
 Collect Polymarket US House district odds over time.
 
 Same window and resolution as the Senate collector:
-  2026-10-26 00:00 → 2026-11-04 12:00 America/New_York
+  2026-09-01 00:00 → 2026-11-04 12:00 America/New_York
   INTERVAL_ALL / fidelity=180
 
 Each row uses `state` as the district code (e.g. AL-01) so the viz
@@ -46,7 +46,7 @@ from polymarket_us import (
 )
 
 ET = ZoneInfo("America/New_York")
-DEFAULT_START = datetime(2026, 10, 26, 0, 0, tzinfo=ET)
+DEFAULT_START = datetime(2026, 9, 1, 0, 0, tzinfo=ET)
 DEFAULT_END = datetime(2026, 11, 4, 12, 0, tzinfo=ET)
 
 
