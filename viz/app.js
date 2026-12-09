@@ -131,6 +131,7 @@ const els = {
 const state = {
   points: [],
   races: [],
+  silver: [],
   selected: null,
   selectedDay: null, // Date at local noon proxy; compared via day key
   headlines: null, // full payload races map
@@ -361,9 +362,17 @@ function showHeadlinesForDay(dayDate) {
   else afterLayout(redraw);
 }
 
-function renderChart(raceKey) {
+function renderChart(raceKey, silver = state.silver) {
   const series = seriesForRace(raceKey);
   renderLegend(series);
+  // will use last name of Dem politician as key to find 
+  // corresponding probability in silver_bulletin.csv
+  const d_lastname = series[0].politician.split(" ")[1];
+  console.log(d_lastname);
+
+  const silver_race = silver.filter((d) =>
+  d.d_name.includes(d_lastname), 
+);
 
   els.chart.innerHTML = "";
   if (!series.length) {
@@ -437,6 +446,20 @@ function renderChart(raceKey) {
     .y((d) => y(d.odds))
     .curve(d3.curveMonotoneX);
 
+  const sline = d3.line()
+    .defined((d) => d.d_prob != null)
+    .x((d) => x(d.date))
+    .y((d) => y(d.d_prob))
+    .curve(d3.curveMonotoneX);
+
+  g.append("path")
+    .datum(silver_race)
+    .attr("class", "candidate-line")
+    .attr("stroke", partyColor("D"))
+    .attr("stroke", "#6affad")
+    .attr("d", sline);
+
+
   const lines = g.append("g").attr("class", "lines");
 
   lines
@@ -446,6 +469,8 @@ function renderChart(raceKey) {
     .attr("class", "candidate-line")
     .attr("stroke", (d) => partyColor(d.party))
     .attr("d", (d) => line(d.values));
+
+   
 
   lines
     .selectAll("g.dots")
@@ -588,6 +613,7 @@ function onResize() {
   if (state.selected) renderChart(state.selected);
 }
 
+
 async function main() {
   setStatus("Loading Polymarket US Senate odds…");
   try {
@@ -600,6 +626,19 @@ async function main() {
     if (!oddsLoaded.length) {
       throw new Error("No odds files loaded");
     }
+
+    state.silver = await d3.csv("../data/silver_bulletin.csv", d=> ({
+      date: parseTime(d.date),
+      id: d.id,
+      chamber: d.group,
+      d_name: d.cand_D,
+      r_name: d.cand_R,
+      d_prob: +Math.round(10 * d.avg_D) / 1000,
+      r_prob: +Math.round(10 * d.avg_R) / 1000,
+    }));
+    
+  
+  
     state.points = oddsLoaded.flatMap((payload) => payload.points || []);
     state.races = buildRaceIndex(state.points);
     state.headlines = {};
