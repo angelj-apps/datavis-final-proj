@@ -27,9 +27,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ET_TZ = ZoneInfo("America/New_York")
-DEFAULT_START = date(2026, 10, 26)
+DEFAULT_START = date(2026, 9, 1)
 DEFAULT_END = date(2026, 11, 4)
-MIN_HEADLINES = 4
+MIN_HEADLINES = 3
 MAX_HEADLINES = 5
 
 
