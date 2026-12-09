@@ -246,15 +246,22 @@ function populateDropdown(races, preferred = "Iowa") {
   }
 }
 
-function renderLegend(series) {
+function renderLegend(series, { showSilver = false } = {}) {
   els.legend.innerHTML = "";
   for (const s of series) {
     const item = document.createElement("span");
     item.className = "legend-item";
     item.style.color = partyColor(s.party);
-    item.innerHTML = `<span class="swatch"></span>${s.politician}${
+    item.innerHTML = `<span class="swatch"></span>Polymarket, ${s.politician}${
       s.party ? ` (${s.party})` : ""
     }`;
+    els.legend.appendChild(item);
+  }
+  if (showSilver) {
+    const item = document.createElement("span");
+    item.className = "legend-item";
+    item.style.color = "#6affad";
+    item.innerHTML = `<span class="swatch"></span>Silver Bulletin (D)`;
     els.legend.appendChild(item);
   }
 }
@@ -364,15 +371,12 @@ function showHeadlinesForDay(dayDate) {
 
 function renderChart(raceKey, silver = state.silver) {
   const series = seriesForRace(raceKey);
-  renderLegend(series);
-  // will use last name of Dem politician as key to find 
+  // will use last name of Dem politician as key to find
   // corresponding probability in silver_bulletin.csv
-  const d_lastname = series[0].politician.split(" ")[1];
-  console.log(d_lastname);
-
-  const silver_race = silver.filter((d) =>
-  d.d_name.includes(d_lastname), 
-);
+  const dem = series.find((s) => s.party === "D") || series[0];
+  const d_lastname = (dem?.politician || "").split(" ").at(-1) || "";
+  const silver_race = silver.filter((d) => d.d_name.includes(d_lastname));
+  renderLegend(series, { showSilver: silver_race.length > 0 });
 
   els.chart.innerHTML = "";
   if (!series.length) {
@@ -552,20 +556,68 @@ function renderChart(raceKey, silver = state.silver) {
         toDayKey(state.selectedDay) === toDayKey(day),
     });
 
+    const partyOrder = { D: 0, R: 1, I: 2 };
+    const polyRows = rows
+      .slice()
+      .sort(
+        (a, b) =>
+          (partyOrder[a.party] ?? 9) - (partyOrder[b.party] ?? 9),
+      )
+      .map((r) => {
+        const label = r.party ? `Polymarket (${r.party})` : "Polymarket";
+        return `
+        <div class="row">
+          <span class="name" style="color:${partyColor(r.party)}">
+            <span class="dot"></span>${label}
+          </span>
+          <strong>${formatOdds(r.odds)}</strong>
+        </div>`;
+      })
+      .join("");
+
+    const dayKey = toDayKey(day);
+    const silverOnDay = silver_race.filter((d) => toDayKey(d.date) === dayKey);
+    let silverPt = null;
+    if (silverOnDay.length) {
+      const anchor = dayBoundsET(day).mid.getTime();
+      silverPt = silverOnDay.reduce((best, cur) =>
+        Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
+      );
+    } else if (silver_race.length) {
+      const anchor = dayBoundsET(day).mid.getTime();
+      silverPt = silver_race.reduce((best, cur) =>
+        Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
+      );
+    }
+
+    const silverRows = silverPt
+      ? [
+          silverPt.d_prob != null
+            ? `
+        <div class="row">
+          <span class="name" style="color:#6affad">
+            <span class="dot"></span>Silver Bulletin (D)
+          </span>
+          <strong>${formatOdds(silverPt.d_prob)}</strong>
+        </div>`
+            : "",
+          silverPt.r_prob != null
+            ? `
+        <div class="row">
+          <span class="name" style="color:#b388ff">
+            <span class="dot"></span>Silver Bulletin (R)
+          </span>
+          <strong>${formatOdds(silverPt.r_prob)}</strong>
+        </div>`
+            : "",
+        ].join("")
+      : "";
+
     els.tooltip.innerHTML = `
       <div class="when">${dayLabelFormat(day)}</div>
       ${headlineCta}
-      ${rows
-        .map(
-          (r) => `
-        <div class="row">
-          <span class="name" style="color:${partyColor(r.party)}">
-            <span class="dot"></span>${r.politician}
-          </span>
-          <strong>${formatOdds(r.odds)}</strong>
-        </div>`,
-        )
-        .join("")}
+      ${polyRows}
+      ${silverRows}
     `;
     els.tooltip.classList.add("visible");
 

@@ -4,15 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Silver Bulletin vs Polymarket — Nov 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #f3efe6;
-        --panel: #fffcf5;
-        --ink: #1c1915;
-        --muted: #6b645a;
-        --line: #d5cbb8;
-        --silver: #8c7b5f;
-        --poly: #2f5aa8;
+        --bg: #121f30;
+        --panel: #020c1b;
+        --ink: #ffffff;
+        --muted: #edffdf;
+        --line: #b4b6d0;
+        --silver: #6affad;
+        --poly: #6a9eff;
       }
 
       * {
@@ -23,8 +29,8 @@
         margin: 0;
         padding: 1.25rem clamp(1rem, 3vw, 2rem) 2rem;
         background: var(--bg);
-        color: var(--ink);
-        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        color: #f3f3f0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
 
       .wrap {
@@ -32,26 +38,31 @@
         margin: 0 auto;
       }
 
-      h1 {
-        font-family: Georgia, serif;
-        font-size: 1.4rem;
-        font-weight: 600;
-        margin: 0 0 0.25rem;
-      }
-
       .nav {
-        margin: 0 0 0.75rem;
+        margin: 0 0 0.9rem;
       }
 
       .nav a {
-        color: var(--muted);
+        display: inline-block;
+        border: 1px solid var(--line);
+        background: #353645;
+        color: var(--ink);
+        border-radius: 0.35rem;
+        padding: 0.35rem 0.7rem;
         font-size: 0.85rem;
         text-decoration: none;
       }
 
       .nav a:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      h1 {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem;
         color: var(--ink);
-        text-decoration: underline;
       }
 
       .sub {
@@ -126,7 +137,7 @@
 
       .zero {
         stroke: var(--ink);
-        stroke-opacity: 0.5;
+        stroke-opacity: 0.45;
       }
 
       .note {
