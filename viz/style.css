@@ -95,6 +95,18 @@ body {
   outline-offset: 2px;
 }
 
+.nav-link {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  margin-top: 0.15rem;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .workspace {
   flex: 1 1 auto;
   min-height: 0;
