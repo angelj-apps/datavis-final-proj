@@ -135,7 +135,35 @@ const state = {
   selected: null,
   selectedDay: null, // Date at local noon proxy; compared via day key
   headlines: null, // full payload races map
+  /** Which series are fully visible; unchecked legend items fade to FADED_OPACITY. */
+  visible: {},
 };
+
+const FADED_OPACITY = 0.18;
+
+function seriesVisible(key) {
+  return state.visible[key] !== false;
+}
+
+function setSeriesVisible(key, on) {
+  state.visible[key] = on;
+  applySeriesVisibility();
+}
+
+function applySeriesVisibility() {
+  d3.select(els.chart)
+    .selectAll("[data-series-key]")
+    .style("opacity", function () {
+      return seriesVisible(this.getAttribute("data-series-key"))
+        ? 1
+        : FADED_OPACITY;
+    });
+  d3.select(els.legend)
+    .selectAll(".legend-item")
+    .classed("is-faded", function () {
+      return !seriesVisible(this.getAttribute("data-series-key"));
+    });
+}
 
 function partyColor(party) {
   return PARTY_COLOR[party] || "var(--other)";
@@ -248,21 +276,44 @@ function populateDropdown(races, preferred = "Iowa") {
 
 function renderLegend(series, { showSilver = false } = {}) {
   els.legend.innerHTML = "";
-  for (const s of series) {
-    const item = document.createElement("span");
+
+  function addToggle(key, color, label) {
+    if (state.visible[key] === undefined) state.visible[key] = true;
+    const item = document.createElement("label");
     item.className = "legend-item";
-    item.style.color = partyColor(s.party);
-    item.innerHTML = `<span class="swatch"></span>Polymarket, ${s.politician}${
-      s.party ? ` (${s.party})` : ""
-    }`;
+    item.dataset.seriesKey = key;
+    item.style.color = color;
+    item.classList.toggle("is-faded", !seriesVisible(key));
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = seriesVisible(key);
+    input.addEventListener("change", () => {
+      setSeriesVisible(key, input.checked);
+    });
+
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+
+    const text = document.createElement("span");
+    text.textContent = label;
+
+    item.appendChild(input);
+    item.appendChild(swatch);
+    item.appendChild(text);
     els.legend.appendChild(item);
   }
+
+  for (const s of series) {
+    addToggle(
+      `poly:${s.politician}`,
+      partyColor(s.party),
+      `Polymarket, ${s.politician}${s.party ? ` (${s.party})` : ""}`,
+    );
+  }
   if (showSilver) {
-    const item = document.createElement("span");
-    item.className = "legend-item";
-    item.style.color = "#6affad";
-    item.innerHTML = `<span class="swatch"></span>Silver Bulletin (D)`;
-    els.legend.appendChild(item);
+    addToggle("silver:D", "#6affad", "Silver Bulletin (D)");
+    addToggle("silver:R", "#b388ff", "Silver Bulletin (R)");
   }
 }
 
@@ -450,19 +501,35 @@ function renderChart(raceKey, silver = state.silver) {
     .y((d) => y(d.odds))
     .curve(d3.curveMonotoneX);
 
-  const sline = d3.line()
+  const slineD = d3
+    .line()
     .defined((d) => d.d_prob != null)
     .x((d) => x(d.date))
     .y((d) => y(d.d_prob))
     .curve(d3.curveMonotoneX);
 
-  g.append("path")
-    .datum(silver_race)
-    .attr("class", "candidate-line")
-    .attr("stroke", partyColor("D"))
-    .attr("stroke", "#6affad")
-    .attr("d", sline);
+  const slineR = d3
+    .line()
+    .defined((d) => d.r_prob != null)
+    .x((d) => x(d.date))
+    .y((d) => y(d.r_prob))
+    .curve(d3.curveMonotoneX);
 
+  if (silver_race.length) {
+    g.append("path")
+      .datum(silver_race)
+      .attr("class", "candidate-line")
+      .attr("data-series-key", "silver:D")
+      .attr("stroke", "#6affad")
+      .attr("d", slineD);
+
+    g.append("path")
+      .datum(silver_race)
+      .attr("class", "candidate-line")
+      .attr("data-series-key", "silver:R")
+      .attr("stroke", "#b388ff")
+      .attr("d", slineR);
+  }
 
   const lines = g.append("g").attr("class", "lines");
 
@@ -471,16 +538,16 @@ function renderChart(raceKey, silver = state.silver) {
     .data(series)
     .join("path")
     .attr("class", "candidate-line")
+    .attr("data-series-key", (d) => `poly:${d.politician}`)
     .attr("stroke", (d) => partyColor(d.party))
     .attr("d", (d) => line(d.values));
-
-   
 
   lines
     .selectAll("g.dots")
     .data(series)
     .join("g")
     .attr("class", "dots")
+    .attr("data-series-key", (d) => `poly:${d.politician}`)
     .attr("fill", (d) => partyColor(d.party))
     .selectAll("circle")
     .data((d) =>
@@ -497,6 +564,8 @@ function renderChart(raceKey, silver = state.silver) {
     .attr("r", 3.5)
     .attr("cx", (d) => x(d.date))
     .attr("cy", (d) => y(d.odds));
+
+  applySeriesVisibility();
 
   const dayBand = g
     .append("rect")

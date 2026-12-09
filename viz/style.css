@@ -177,6 +177,18 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.legend-item input[type="checkbox"] {
+  accent-color: currentColor;
+  margin: 0;
+  cursor: pointer;
+}
+
+.legend-item.is-faded {
+  opacity: 0.45;
 }
 
 .swatch {
