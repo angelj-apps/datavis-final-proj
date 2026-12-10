@@ -458,7 +458,7 @@ function renderChart(raceKey, silver = state.silver) {
     .attr("role", "img")
     .attr(
       "aria-label",
-      `Polymarket US odds over time for ${raceKey}`,
+      `Polymarket odds over time for ${raceKey}`,
     );
 
   const g = svg
@@ -736,7 +736,7 @@ function onResize() {
 
 
 async function main() {
-  setStatus("Loading Polymarket US Senate odds…");
+  setStatus("Loading Polymarket Senate odds…");
   try {
     const [oddsPayloads, headlinePayloads] = await Promise.all([
       Promise.all(ODDS_URLS.map((url) => d3.json(url).catch(() => null))),

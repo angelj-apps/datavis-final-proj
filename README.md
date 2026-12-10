@@ -1,8 +1,8 @@
 # Midterm odds, Oct 26–Nov 4 2026
 
-A static chart of Polymarket US Senate and House win probabilities from October 26 through November 4, 2026, noon Eastern. Pick a race, hover a day, and click it for that day’s headlines.
+A static chart of Polymarket.com Senate and House win probabilities from October 26 through November 4, 2026, noon Eastern. Pick a race, hover a day, and click it for that day’s headlines.
 
-The page is `viz/`. Odds come from the public Polymarket US API (`gateway.polymarket.us`), not polymarket.com. Headlines are precollected Google News results, four or five per race per day.
+The page is `viz/`. The collectors use Polymarket.com’s public Gamma and Data APIs. The `politician` field retains the candidate names from the earlier datasets; for House races and most Senate races, those names label party-winner market prices. Alaska Senate uses candidate-winner markets. Refreshed history data also includes the exact market question for each point. Headlines are precollected Google News results, four or five per race per day.
 
 ## Open it
 
@@ -20,12 +20,12 @@ On Vercel the site is static. `/` redirects to `/viz/`.
 
 | File | Contents |
 | --- | --- |
-| `data/senate_odds_history.json` | Senate candidate prices, about every 3 hours |
+| `data/senate_odds_history.json` | Senate market prices, about every 3 hours |
 | `data/house_odds_history.json` | House prices for the same window |
 | `data/headlines.json` | Senate headlines |
 | `data/house_headlines.json` | House headlines, if collected |
 | `data/nyt_*_polls_2026.json` | New York Times 2026 polls (CC BY 4.0). Not drawn on the chart |
 
-House history was downloaded on December 3. Polymarket’s one-month price interval only reached back to November 3 by then, so House lines cover November 3–4. Senate was downloaded on November 4, so it still includes October 26 onward.
+The collectors are restricted to the House districts and Senate states already represented in the existing odds datasets. History uses Polymarket’s `max` interval with 3-hour buckets, then filters points to the requested dates.
 
-Refresh the files with `pip install -r requirements.txt`, then `collect_senate_history.py`, `collect_house_history.py`, or `collect_headlines.py`. Those scripts are for local collection. The deployed site does not run them.
+Refresh the odds files with `collect_senate_history.py` and `collect_house_history.py`. The odds collectors are restricted to races already in the checked-in datasets. Headlines use `collect_headlines.py`. These scripts are for local collection. The deployed site does not run them.

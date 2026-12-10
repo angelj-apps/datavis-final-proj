@@ -2,7 +2,7 @@
 
 ## 1. Goal
 
-Build an interactive visualization that shows how **Polymarket US** election odds moved over the final stretch of the 2026 midterms, and lets viewers relate those moves to **news headlines** on a given day.
+Build an interactive visualization that shows how **Polymarket.com** election odds moved over the final stretch of the 2026 midterms, and lets viewers relate those moves to **news headlines** on a given day.
 
 Primary question the viz answers:
 
@@ -14,7 +14,7 @@ Primary question the viz answers:
 
 | Who | What they do |
 | --- | --- |
-| Viewer / classmate | Pick a House or Senate race, scrub the timeline, compare candidate odds |
+| Viewer / classmate | Pick a House or Senate race, scrub the timeline, compare market odds |
 | Viewer | Click a date to read top headlines for that day (optionally filtered by race/state) |
 | Author (you) | Refresh Polymarket + headline datasets offline; ship a static or lightly hosted viz |
 
@@ -40,13 +40,13 @@ Primary question the viz answers:
   ```
 
 - Selecting a race reloads the odds chart for that race’s candidates only.
-- Default race: highest Polymarket US `race_volume` among Senate races (or a curated “featured” list for MVP).
+- Default race: highest Polymarket.com `race_volume` among Senate races (or a curated “featured” list for MVP).
 
 ### 3.2 Odds over time (main view)
 
 - **X-axis:** time (America/New_York), window **2026-10-26 00:00 → 2026-11-04 12:00**.
 - **Y-axis:** implied win probability (`odds`, 0–1 or 0–100%).
-- **Series:** one line (or mark) per candidate in the selected race, colored by party (D/R/I/other).
+- **Series:** one line (or mark) per available party or candidate market in the selected race, colored by party.
 - Tooltip on hover: date/time, politician, party, odds, optional market volume.
 - Support comparing “what odds were on day X” — either via:
   - hover/crosshair on the chart, and/or
@@ -68,7 +68,6 @@ Primary question the viz answers:
 ### 3.4 Non-goals (for v1)
 
 - Live trading / order placement
-- Polymarket.com (international) data — **Polymarket US only**
 - Intra-minute charting
 - Full news article bodies (headlines + links only)
 - Predicting winners beyond showing market odds
@@ -77,9 +76,9 @@ Primary question the viz answers:
 
 ## 4. Data
 
-### 4.1 Odds time series (exists for Senate)
+### 4.1 Odds time series (Senate and House)
 
-**Source:** Polymarket US public API `https://gateway.polymarket.us`  
+**Source:** Polymarket.com public Gamma and Data APIs
 **Collector:** `collect_senate_history.py`  
 **Artifact:** `data/senate_odds_history.json` (+ CSV)
 
@@ -88,15 +87,17 @@ Flat row shape:
 | Field | Meaning |
 | --- | --- |
 | `state` | Race geography (e.g. Texas) |
-| `race` | `senate` (later also `house`) |
+| `race` | `senate` or `house` |
 | `timestamp` | Observation time (ET) |
-| `politician` | Candidate name |
-| `party` | `D` / `R` / `I` / null |
+| `politician` | Existing candidate display name associated with the selected market |
+| `party` | `D` / `R` |
 | `odds` | YES price = implied win probability |
-| `market_volume` | Lifetime notional traded on that candidate market (USD), snapshot at collect time — **not** historical volume |
-| `market_slug` | Polymarket US market id |
+| `market_volume` | Market volume at collection time — **not** historical volume |
+| `market_slug` | Polymarket.com market slug |
+| `market_question` | Exact outcome question whose price is recorded |
 
-**Resolution today:** ~3-hour buckets (`INTERVAL_1M`, `fidelity=180`), filtered to the window.
+**Resolution today:** 3-hour buckets (`interval=max`, `bucket_seconds=10800`), filtered to the window.
+The collectors are restricted to the House districts and Senate states already represented in the existing datasets. The `politician` field retains those datasets' candidate names. House and most Senate odds are from party-winner markets; Alaska uses candidate-winner markets. `market_question` preserves the precise outcome represented by each price.
 
 **Race key for the UI:** for Senate, use `state` + `race` (e.g. `senate:Texas`). For House, use district id (e.g. `house:NY-17`).
 
@@ -105,16 +106,9 @@ Flat row shape:
 **Collector:** `collect_senate.py` → `data/senate_races.json`  
 Useful for dropdown metadata (candidates, parties, volumes), not for the time series itself.
 
-### 4.3 House races (needed)
+### 4.3 House races
 
-Not collected yet. Spec for parity with Senate:
-
-- Discover Polymarket US markets whose question matches House general-election winners (e.g. `* House Election Winner` / district patterns — confirm against live US catalog).
-- Emit the **same flat schema** with `race: "house"` and a `district` (or encode district in `state` carefully — prefer a dedicated `district` field).
-- New collectors (suggested names):
-  - `collect_house.py`
-  - `collect_house_history.py`
-- Or generalize to `collect_races.py --chamber senate|house|both`.
+`collect_house_history.py` fetches the existing district event slugs from Polymarket.com and records the Democratic- and Republican-party winner markets. Placeholder candidate markets in those events are excluded.
 
 Merged viz dataset:
 
@@ -201,10 +195,10 @@ Fallback to national politics top stories if fewer than N results.
 ```text
 polymarket-data/
   SPEC.md
-  polymarket_us.py
+  polymarket.py
   collect_senate.py
   collect_senate_history.py
-  collect_house*.py          # TODO
+  collect_house_history.py
   collect_headlines.py       # TODO
   data/
     senate_odds_history.json
@@ -244,8 +238,8 @@ polymarket-data/
 
 ## 7. Acceptance criteria (v1)
 
-- [ ] Dropdown lists multiple Senate races from Polymarket US data
-- [ ] Selecting a race shows only that race’s candidate odds over Oct 26–Nov 4 noon ET
+- [ ] Dropdown lists multiple Senate races from Polymarket.com data
+- [ ] Selecting a race shows only that race’s market odds over Oct 26–Nov 4 noon ET
 - [ ] Chart encodes party clearly; tooltip shows odds at a timestamp
 - [ ] Clicking a day opens a headlines panel for that date
 - [ ] Headlines include title + source + working link (or clear “no data” empty state)
@@ -269,10 +263,9 @@ polymarket-data/
 ## 9. Open decisions
 
 1. **Headline provider** — NewsAPI, GDELT, NYT Archive, manual curation, or mix?
-2. **House market discovery** — exact Polymarket US slug/question patterns still need a quick catalog pass (same as Senate’s `* Senate Election Winner`).
-3. **Which races in the dropdown** — all available, or a curated competitive set (recommended for readability)?
-4. **Odds display** — probability (0–100%) vs price in cents?
-5. **Hosting** — GitHub Pages / course server / local only?
+2. **Which races in the dropdown** — all available, or a curated competitive set (recommended for readability)?
+3. **Odds display** — probability (0–100%) vs price in cents?
+4. **Hosting** — GitHub Pages / course server / local only?
 
 ---
 
@@ -280,10 +273,10 @@ polymarket-data/
 
 | Piece | Status |
 | --- | --- |
-| Polymarket US Senate odds history | Done (`data/senate_odds_history.*`) |
-| Polymarket US Senate snapshot | Done (`data/senate_races.json`) |
-| House odds | Not started |
+| Polymarket.com Senate odds history collector | Ready (`collect_senate_history.py`) |
+| Polymarket.com Senate snapshot collector | Ready (`collect_senate.py`) |
+| Polymarket.com House odds history collector | Ready (`collect_house_history.py`) |
 | Headlines by day | In progress (`collect_headlines.py` → `data/headlines.json`, Google News RSS, 4–5/day/race) |
 | Front-end viz | Senate odds chart + race dropdown + click-day headlines panel (`viz/`) |
 
-Data platform constraint: **Polymarket US only** (`gateway.polymarket.us`), not polymarket.com.
+Data source: **Polymarket.com** Gamma market discovery and Data API price history.
