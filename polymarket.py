@@ -68,7 +68,7 @@ SENATE_CANDIDATES = {
 }
 DEFAULT_START = datetime(2026, 9, 1, 0, 0, tzinfo=ET)
 DEFAULT_END = datetime(2026, 11, 4, 12, 0, tzinfo=ET)
-DEFAULT_BUCKET_SECONDS = 10_800
+DEFAULT_BUCKET_SECONDS = 86_400
 
 
 class PolymarketDataError(ValueError):

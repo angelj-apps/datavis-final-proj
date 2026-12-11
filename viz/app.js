@@ -94,6 +94,24 @@ function dayBoundsET(dateOrKey) {
   };
 }
 
+function etTickValues(start, end, maxTicks) {
+  const values = [];
+  let key = dayKeyET(start);
+  const endKey = dayKeyET(end);
+
+  while (key <= endKey) {
+    values.push(etMidnight(key));
+    key = nextDayKey(key);
+  }
+
+  const step = maxTicks;
+  const ticks = values.filter((_, index) => index % step === 0);
+  if (ticks.at(-1)?.getTime() !== values.at(-1)?.getTime()) {
+    ticks.push(values.at(-1));
+  }
+  return ticks;
+}
+
 function dayLabelFormat(date) {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: ET,
@@ -117,7 +135,6 @@ const els = {
   workspace: document.querySelector("#workspace"),
   chart: document.querySelector("#chart"),
   legend: document.querySelector("#legend"),
-  windowLabel: document.querySelector("#window-label"),
   status: document.querySelector("#status"),
   tooltip: document.querySelector("#tooltip"),
   headlinesPanel: document.querySelector("#headlines-panel"),
@@ -210,6 +227,10 @@ function toDayKey(date) {
 /** Snap any instant to that ET calendar day's midpoint. */
 function calendarDay(date) {
   return dayBoundsET(date).mid;
+}
+
+function midnightForDate(date) {
+  return etMidnight(dayKeyET(date));
 }
 
 function dayAnchor(day) {
@@ -312,8 +333,8 @@ function renderLegend(series, { showSilver = false } = {}) {
     );
   }
   if (showSilver) {
-    addToggle("silver:D", "#6affad", "Silver Bulletin (D)");
-    addToggle("silver:R", "#b388ff", "Silver Bulletin (R)");
+    addToggle("silver:D", "var(--sdem)", "Silver Bulletin (D)");
+    addToggle("silver:R", "var(--srep)", "Silver Bulletin (R)");
   }
 }
 
@@ -325,7 +346,7 @@ function seriesForRace(raceKey) {
     const sorted = values
       .map((d) => ({
         ...d,
-        date: parseTime(d.timestamp),
+        date: midnightForDate(parseTime(d.timestamp)),
       }))
       .filter((d) => d.date && d.odds != null)
       .sort((a, b) => a.date - b.date);
@@ -439,14 +460,16 @@ function renderChart(raceKey, silver = state.silver) {
   const allPoints = series.flatMap((s) => s.values);
   const width = Math.max(280, els.chart.clientWidth || 640);
   const height = Math.max(200, els.chart.clientHeight || Math.round(width * 0.42));
-  const margin = { top: 10, right: 14, bottom: 32, left: 40 };
+  const margin = { top: 10, right: 0, bottom: 32, left: 40 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
+  const lastPointDate = d3.max(allPoints, (d) => d.date);
+  const chartEnd = etMidnight(nextDayKey(dayKeyET(lastPointDate)));
 
   // scaleTime + ET day bounds so the hover band matches axis calendar days
   const x = d3
     .scaleTime()
-    .domain(d3.extent(allPoints, (d) => d.date))
+    .domain([etMidnight("2026-09-01"), chartEnd])
     .range([0, innerWidth]);
 
   const y = d3.scaleLinear().domain([0, 1]).nice().range([innerHeight, 0]);
@@ -481,8 +504,13 @@ function renderChart(raceKey, silver = state.silver) {
     .call(
       d3
         .axisBottom(x)
-        .ticks(width < 640 ? 4 : 7)
-        .tickFormat(axisDayFormat),
+        .tickValues(etTickValues(
+          x.domain()[0],
+          lastPointDate,
+          8,
+        ))
+
+        .tickFormat(axisDayFormat)
     );
 
   g.append("g")
@@ -499,35 +527,35 @@ function renderChart(raceKey, silver = state.silver) {
     .defined((d) => d.odds != null)
     .x((d) => x(d.date))
     .y((d) => y(d.odds))
-    .curve(d3.curveMonotoneX);
+    .curve(d3.curveLinear);
 
   const slineD = d3
     .line()
     .defined((d) => d.d_prob != null)
     .x((d) => x(d.date))
     .y((d) => y(d.d_prob))
-    .curve(d3.curveMonotoneX);
+    .curve(d3.curveLinear);
 
   const slineR = d3
     .line()
     .defined((d) => d.r_prob != null)
     .x((d) => x(d.date))
     .y((d) => y(d.r_prob))
-    .curve(d3.curveMonotoneX);
+    .curve(d3.curveLinear);
 
   if (silver_race.length) {
     g.append("path")
       .datum(silver_race)
       .attr("class", "candidate-line")
       .attr("data-series-key", "silver:D")
-      .attr("stroke", "#6affad")
+      .attr("stroke", "var(--sdem)")
       .attr("d", slineD);
 
     g.append("path")
       .datum(silver_race)
       .attr("class", "candidate-line")
       .attr("data-series-key", "silver:R")
-      .attr("stroke", "#b388ff")
+      .attr("stroke", "var(--srep)")
       .attr("d", slineR);
   }
 
@@ -541,29 +569,6 @@ function renderChart(raceKey, silver = state.silver) {
     .attr("data-series-key", (d) => `poly:${d.politician}`)
     .attr("stroke", (d) => partyColor(d.party))
     .attr("d", (d) => line(d.values));
-
-  lines
-    .selectAll("g.dots")
-    .data(series)
-    .join("g")
-    .attr("class", "dots")
-    .attr("data-series-key", (d) => `poly:${d.politician}`)
-    .attr("fill", (d) => partyColor(d.party))
-    .selectAll("circle")
-    .data((d) =>
-      d.values.length
-        ? [d.values[0], d.values[d.values.length - 1]].map((pt) => ({
-            ...pt,
-            politician: d.politician,
-            party: d.party,
-          }))
-        : [],
-    )
-    .join("circle")
-    .attr("class", "candidate-dot")
-    .attr("r", 3.5)
-    .attr("cx", (d) => x(d.date))
-    .attr("cy", (d) => y(d.odds));
 
   applySeriesVisibility();
 
@@ -583,7 +588,7 @@ function renderChart(raceKey, silver = state.silver) {
 
   function placeGuide(day, { pinned = false } = {}) {
     const { start, end, mid } = dayBoundsET(day);
-    const xPos = x(mid);
+    const xPos = x(start);
     const x0 = Math.max(0, x(start));
     const x1 = Math.min(innerWidth, x(end));
 
@@ -648,7 +653,7 @@ function renderChart(raceKey, silver = state.silver) {
     const silverOnDay = silver_race.filter((d) => toDayKey(d.date) === dayKey);
     let silverPt = null;
     if (silverOnDay.length) {
-      const anchor = dayBoundsET(day).mid.getTime();
+      const anchor = dayBoundsET(day).end.getTime();
       silverPt = silverOnDay.reduce((best, cur) =>
         Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
       );
@@ -664,7 +669,7 @@ function renderChart(raceKey, silver = state.silver) {
           silverPt.d_prob != null
             ? `
         <div class="row">
-          <span class="name" style="color:#6affad">
+          <span class="name" style="color:var(--sdem)">
             <span class="dot"></span>Silver Bulletin (D)
           </span>
           <strong>${formatOdds(silverPt.d_prob)}</strong>
@@ -673,7 +678,7 @@ function renderChart(raceKey, silver = state.silver) {
           silverPt.r_prob != null
             ? `
         <div class="row">
-          <span class="name" style="color:#b388ff">
+          <span class="name" style="color:var(--srep)">
             <span class="dot"></span>Silver Bulletin (R)
           </span>
           <strong>${formatOdds(silverPt.r_prob)}</strong>
@@ -749,7 +754,7 @@ async function main() {
     }
 
     state.silver = await d3.csv("../data/silver_bulletin.csv", d=> ({
-      date: parseTime(d.date),
+      date: etMidnight(d.date),
       id: d.id,
       chamber: d.group,
       d_name: d.cand_D,
@@ -767,15 +772,6 @@ async function main() {
       Object.assign(state.headlines, payload?.races || {});
     }
     if (!Object.keys(state.headlines).length) state.headlines = null;
-
-    const payload = oddsLoaded[0];
-    const start = payload.window?.start
-      ? formatWhen(parseTime(payload.window.start))
-      : "";
-    const end = payload.window?.end
-      ? formatWhen(parseTime(payload.window.end))
-      : "";
-    els.windowLabel.textContent = start && end ? `${start} → ${end}` : "";
 
     populateDropdown(state.races, "Iowa");
     // Defer first paint until flex layout gives #chart a real height

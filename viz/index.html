@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=7" />
   </head>
   <body>
     <main class="shell">
@@ -32,7 +32,6 @@
         <section class="panel chart-panel" aria-label="Odds chart">
           <div class="meta">
             <div id="legend" class="legend"></div>
-            <div id="window-label"></div>
           </div>
           <div id="chart"></div>
         </section>
@@ -56,16 +55,39 @@
           </div>
         </aside>
       </div>
+<br><br>
+      <section class="difference-section" aria-labelledby="difference-title">
+        <h2 id="difference-title" class="section-title">Margin of Victory</h2>
+        <br>
+        <p class="difference-description">
+    
+          Graphing the predicted Democrat margin of victory 
+          (Democrat % minus Republican %)
+          for each race, according to Silver Bulletin and Polymarket. 
+
+          
+        </p>
+        <div class="panel difference-panel">
+          <div class="difference-legend">
+            <span><i class="swatch silver-swatch"></i>Silver Bulletin</span>
+            <span><i class="swatch poly-swatch"></i>Polymarket</span>
+          </div>
+          <div id="difference-chart"></div>
+        </div>
+        <p class="difference-note">
+          Prediction numbers from Nov 2.
+        </p>
+      </section>
 
       <div class="footer-nav">
         <p id="status" class="status" role="status"></p>
-        <a class="nav-button next" href="./difference.html">Next: Odd Differences on Nov. 2nd →</a>
       </div>
     </main>
 
     <div id="tooltip" class="tooltip" role="tooltip"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=2"></script>
+    <script src="./difference.js?v=2"></script>
   </body>
 </html>
