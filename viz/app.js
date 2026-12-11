@@ -134,6 +134,7 @@ const els = {
   raceSelect: document.querySelector("#race-select"),
   workspace: document.querySelector("#workspace"),
   chart: document.querySelector("#chart"),
+  chartTitle: document.querySelector("#chart-title"),
   legend: document.querySelector("#legend"),
   status: document.querySelector("#status"),
   tooltip: document.querySelector("#tooltip"),
@@ -329,7 +330,7 @@ function renderLegend(series, { showSilver = false } = {}) {
     addToggle(
       `poly:${s.politician}`,
       partyColor(s.party),
-      `Polymarket, ${s.politician}${s.party ? ` (${s.party})` : ""}`,
+      `Polymarket${s.party ? ` (${s.party})` : ""}`,
     );
   }
   if (showSilver) {
@@ -443,6 +444,27 @@ function showHeadlinesForDay(dayDate) {
 
 function renderChart(raceKey, silver = state.silver) {
   const series = seriesForRace(raceKey);
+  const race = state.races.find((item) => item.key === raceKey);
+  const chamber = race?.chamber === "house" ? "House" : "Senate";
+  const namesByParty = new Map([
+    ["D", new Set()],
+    ["R", new Set()],
+    ["I", new Set()],
+  ]);
+  for (const candidate of series) {
+    const lastName = candidate.politician.split(" ").at(-1);
+    if (lastName && namesByParty.has(candidate.party)) {
+      namesByParty.get(candidate.party).add(lastName);
+    }
+  }
+  const candidateNames = [...namesByParty.entries()]
+    .flatMap(([party, names]) =>
+      [...names].map((name) => `${name} (${party})`),
+    )
+    .join(" vs. ");
+  els.chartTitle.textContent =
+    `${raceKey} ${chamber}${candidateNames ? `: ${candidateNames}` : ""}`;
+
   // will use last name of Dem politician as key to find
   // corresponding probability in silver_bulletin.csv
   const dem = series.find((s) => s.party === "D") || series[0];

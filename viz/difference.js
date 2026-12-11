@@ -67,6 +67,49 @@ function layoutDifferenceRows(rows) {
   return { items, bodyHeight: y };
 }
 
+function showDifferenceTooltip(event, race) {
+  const tooltip = els.tooltip;
+  tooltip.replaceChildren();
+
+  const title = document.createElement("div");
+  title.className = "when";
+  title.textContent = race.race;
+  tooltip.appendChild(title);
+
+  for (const series of DIFFERENCE_SERIES) {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const name = document.createElement("span");
+    name.className = "name";
+    name.style.color = series.color;
+    name.textContent = series.key === "silver" ? "Silver Bulletin" : "Polymarket";
+
+    const value = document.createElement("span");
+    value.textContent = `${d3.format("+.2f")(series.value(race))}%`;
+
+    row.append(name, value);
+    tooltip.appendChild(row);
+  }
+
+  tooltip.classList.add("visible");
+  const pad = 14;
+  const tooltipWidth = tooltip.offsetWidth || 200;
+  const tooltipHeight = tooltip.offsetHeight || 80;
+  let left = event.clientX + pad;
+  let top = event.clientY - tooltipHeight - pad;
+  if (left + tooltipWidth > window.innerWidth - 8) {
+    left = event.clientX - tooltipWidth - pad;
+  }
+  if (top < 8) top = event.clientY + pad;
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${top}px`;
+}
+
+function hideDifferenceTooltip() {
+  els.tooltip.classList.remove("visible");
+}
+
 function renderDifferenceChart() {
   const host = document.querySelector("#difference-chart");
   host.innerHTML = "";
@@ -156,9 +199,24 @@ function renderDifferenceChart() {
   });
 
   plot
+    .selectAll("rect.row-hitbox")
+    .data(rows)
+    .join("rect")
+    .attr("class", "row-hitbox")
+    .attr("x", 20 - LABEL_W)
+    .attr("y", (d) => d.y)
+    .attr("width", LABEL_W - 20 + plotWidth)
+    .attr("height", ROW_H)
+    .attr("fill", "transparent")
+    .attr("pointer-events", "all")
+    .style("cursor", "help")
+    .on("mousemove", showDifferenceTooltip)
+    .on("mouseleave", hideDifferenceTooltip);
+
+  plot
     .append("g")
     .attr("class", "axis")
-    .attr("transform", `translate(0,${bodyHeight})`)
+    .attr("transform", `translate(0,${bodyHeight+7})`)
     .call(d3.axisBottom(x).tickValues(tickValues));
 
   svg

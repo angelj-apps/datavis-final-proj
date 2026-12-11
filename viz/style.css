@@ -1,6 +1,7 @@
 :root {
   --ink: #ffffff;
   --muted: #edffdf;
+  --pink: #ffdaf5;
   --panel: #32394b;
   --line: #b4b6d0;
   --dem: #7d86ff;
@@ -61,7 +62,7 @@ body {
   letter-spacing: -0.02em;
   line-height: 1.5;
   margin: 0;
-  color: var(--muted);
+  color: #ffffff;
 }
 
 .sub {
@@ -69,6 +70,7 @@ body {
   color: var(--muted);
   font-size: 0.85rem;
   max-width: 34rem;
+  line-height: 1.7;
 }
 
 .controls {
@@ -168,6 +170,15 @@ body {
 
 .chart-panel {
   overflow: hidden;
+}
+
+.chart-title {
+  margin: 0.2rem 0.4rem 1rem 0.1rem;
+  padding: 0.1rem  0.55rem;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .meta {
@@ -475,10 +486,12 @@ body {
 
 .section-title {
   margin: 0 0 0.25rem;
-  font-family: 'Roboto Mono', monospace;
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.7rem;
+  font-weight: 650;
+  color: var(--pink);
+  letter-spacing: 0.08em;
+  word-spacing: -0.2em;
   text-transform: uppercase;
   
 }

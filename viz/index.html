@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=8" />
+    <link rel="stylesheet" href="./style.css?v=9" />
   </head>
   <body>
     <main class="shell">
@@ -19,14 +19,15 @@
       <br>
       <hr class="section-divider" />
       <br>
-      <br>
       <header class="topline">
         <div>
           <h1 class="section-title">Odds over time</h1>
           <p class="sub">
             <br>Daily odds pulled from Polymarket and Silver Bulletin,Sep 1–Nov 4 noon ET. 
-            <br>Click a Senate day for headlines.
+            <br>Click a Senate day for headlines. 
+          
           </p>
+          
         </div>
         <div class="controls">
           <label for="race-select">Race</label>
@@ -36,6 +37,7 @@
 
       <div class="workspace" id="workspace">
         <section class="panel chart-panel" aria-label="Odds chart">
+          <h2 id="chart-title" class="chart-title"></h2>
           <div class="meta">
             <div id="legend" class="legend"></div>
           </div>
@@ -97,7 +99,7 @@
     <div id="tooltip" class="tooltip" role="tooltip"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-    <script src="./app.js?v=2"></script>
+    <script src="./app.js?v=4"></script>
     <script src="./difference.js?v=2"></script>
   </body>
 </html>
