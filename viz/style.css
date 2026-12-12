@@ -1,13 +1,13 @@
 :root {
   --ink: #ffffff;
-  --muted: #edffdf;
+  --muted: #d6e6ff;
   --pink: #ffdaf5;
   --panel: #32394b;
   --line: #b4b6d0;
-  --dem: #7d86ff;
-  --rep: #fb79b3;
-  --sdem:#5fd4ff;
-  --srep:#ff8e72;
+  --dem: #7daaff;
+  --rep: #ff9de5;
+  --sdem:#86d5ff;
+  --srep:#ffae7f;
   --other: #5c6670;
   --focus: #1c1915;
   --headlines-width: min(340px, 34vw);
@@ -26,7 +26,7 @@ body {
   background: #121f30;
   color: #f3f3f0; 
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .shell {
@@ -69,8 +69,9 @@ body {
   margin: 0.2rem 0 0;
   color: var(--muted);
   font-size: 0.85rem;
-  max-width: 34rem;
+  max-width: 70rem;
   line-height: 1.7;
+  margin-bottom: 0.8rem;
 }
 
 .controls {
@@ -159,7 +160,7 @@ body {
 .panel {
   border: 1px solid var(--line);
   border-radius: 0.3rem;
-  padding: 1rem;
+  padding: 1.2rem;
   box-shadow: 0 12px 40px rgba(40, 30, 10, 0.06);
   background:#020c1b;
   min-width: 0;
@@ -301,8 +302,8 @@ body {
   background: var(--panel);
   border-radius: 0.2rem;
   padding: 0.65rem 0.8rem;
-  font-size: 0.82rem;
-  font-weight: bold;
+  font-size: 0.8rem;
+  font-weight: 600;
   min-width: 12.5rem;
   max-width: 18rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -314,7 +315,9 @@ body {
 
 .tooltip .when {
   margin-bottom: 0.25rem;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
+  font-family: 'Space Mono', monospace;
+  word-spacing: -0.3em;
 }
 
 .tooltip .cta {
@@ -391,7 +394,7 @@ body {
 
 .headlines-header h2 {
   margin: 0;
-  font-family: "Fraunces", Georgia, serif;
+   font-family: 'Space Mono', monospace;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
@@ -496,7 +499,7 @@ body {
   
 }
 
-.difference-description,
+.desription,
 .difference-note {
   margin: 0 0 0.65rem;
   color: var(--muted);
@@ -542,8 +545,8 @@ body {
 }
 
 .difference-section .group-header {
-  fill: var(--muted);
-  font-size: 11px;
+  fill: var(--pink);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -574,9 +577,138 @@ body {
   font-size: 0.75rem;
 }
 
+.accuracy-section {
+  flex: 0 0 auto;
+  padding: 1.25rem 0 0.75rem;
+  --accuracy-missing: #667287;
+}
+
+.accuracy-legend {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.accuracy-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.accuracy-toolbar .accuracy-legend {
+  margin-bottom: 0;
+}
+
+.accuracy-option {
+  max-width: 50%;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.accuracy-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.accuracy-legend .swatch {
+  height: 0.6rem;
+  border-radius: 2px;
+}
+
+.accuracy-legend .accuracy-missing-swatch {
+  background: var(--accuracy-missing);
+}
+
+.accuracy-legend .accuracy-blank {
+  border: 1px dashed var(--line);
+  background: transparent;
+}
+
+.accuracy-panel {
+  display: block;
+}
+
+#accuracy-chart {
+  width: 100%;
+  overflow-x: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#accuracy-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.accuracy-section .group-header {
+  fill: var(--pink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.accuracy-section .race-label {
+  fill: var(--ink);
+  font-size: 12px;
+}
+
+
+
+.accuracy-section .accuracy-segment.accuracy-correct.accuracy-silver {
+  fill: var(--sdem);
+}
+
+.accuracy-section .accuracy-segment.accuracy-correct.accuracy-poly {
+  fill: var(--rep);
+}
+
+.accuracy-section .accuracy-segment.accuracy-incorrect {
+  fill: none;
+}
+
+.accuracy-section .accuracy-segment.accuracy-missing {
+  fill: var(--accuracy-missing);
+}
+
+.accuracy-section .y-axis {
+  stroke: var(--line);
+}
+
+.accuracy-section .axis line {
+  stroke: var(--line);
+}
+
+.accuracy-section .axis text {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.accuracy-section .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.accuracy-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+}
+
 @media (max-width: 860px) {
   html,
   body {
+    margin: 0;
     overflow: auto;
     height: auto;
     min-height: 100%;

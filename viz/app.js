@@ -679,11 +679,6 @@ function renderChart(raceKey, silver = state.silver) {
       silverPt = silverOnDay.reduce((best, cur) =>
         Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
       );
-    } else if (silver_race.length) {
-      const anchor = dayBoundsET(day).mid.getTime();
-      silverPt = silver_race.reduce((best, cur) =>
-        Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
-      );
     }
 
     const silverRows = silverPt

@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=9" />
+    <link rel="stylesheet" href="./style.css?v=10" />
   </head>
   <body>
     <main class="shell">
@@ -23,8 +23,8 @@
         <div>
           <h1 class="section-title">Odds over time</h1>
           <p class="sub">
-            <br>Daily odds pulled from Polymarket and Silver Bulletin,Sep 1–Nov 4 noon ET. 
-            <br>Click a Senate day for headlines. 
+            <br>Daily odds pulled from Polymarket and Silver Bulletin, Sep 1–Nov 4. 
+            <br>For Senate races, click to see headlines from that day.
           
           </p>
           
@@ -69,15 +69,14 @@
 <hr class="section-divider" />
 
       <section class="difference-section" aria-labelledby="difference-title">
-        <h1 id="difference-title" class="section-title">Margin of Victory</h2>
+        <h1 id="difference-title" class="section-title">Graphing Confidence</h2>
         <br>
-        <p class="difference-description">
+        <p class="sub">
     
-          Graphing the predicted Democrat margin of victory 
-          (Democrat % minus Republican %)
-          for each race, according to Silver Bulletin and Polymarket. 
+          This uses the numbers from Nov 2 to graph Democrat % minus Republican % for each race.
+          <br>For Silver Bulletin, this represents a predicted margin of victory for the Democrat. For Polymarket, this measures the confidence of the market.
 
-          
+        
         </p>
         <div class="panel difference-panel">
           <div class="difference-legend">
@@ -86,9 +85,39 @@
           </div>
           <div id="difference-chart"></div>
         </div>
-        <p class="difference-note">
-          Prediction numbers from Nov 2.
+      </section>
+      <br>
+      <br><br>
+      <hr class="section-divider" />
+      
+
+      <section class="accuracy-section" aria-labelledby="accuracy-title">
+        <h2 id="accuracy-title" class="section-title">Correct Forecasts Over Time</h2>
+    
+        <p class="sub">
+           <br>
+          This chart graphs when each forecaster prediction matched the actual outcome, from Sep 1 to Nov 3.
+         <br> Note: Silver Bulletin did not start forecasting some House races until after Sep 1, so gray spans indicate
+         that there was no forecast available. 
+         <br>Select the checkbox to gray out Polymarket whenver Silver Bulletin data was unavailable. 
         </p>
+        <div class="panel accuracy-panel">
+          <div class="accuracy-toolbar">
+            <div class="accuracy-legend">
+              <span><i class="swatch silver-swatch"></i>Silver Bulletin (correct)</span>
+              <span><i class="swatch accuracy-missing-swatch"></i>No forecast</span>
+            </div>
+            <label class="legend-item accuracy-option">
+              <input id="gray-poly-without-silver" type="checkbox" />
+              Gray out Polymarket when Silver Bulletin has no forecast
+            </label>
+          </div>
+          <div class="accuracy-legend">
+            <span><i class="swatch poly-swatch"></i>Polymarket (correct)</span>
+            <span><i class="swatch accuracy-blank"></i>Incorrect forecast (blank)</span>
+          </div>
+          <div id="accuracy-chart" aria-live="polite">Loading forecast history…</div>
+        </div>
       </section>
 
       <div class="footer-nav">
@@ -100,6 +129,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="./app.js?v=4"></script>
-    <script src="./difference.js?v=2"></script>
+    <script src="./difference.js?v=3"></script>
+    <script src="./accuracy.js?v=1"></script>
   </body>
 </html>

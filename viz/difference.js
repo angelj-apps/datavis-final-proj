@@ -151,7 +151,6 @@ function renderDifferenceChart() {
     .data(rows)
     .join("text")
     .attr("class", "race-label")
-    .attr("x", 12)
     .attr("y", (d) => d.y + ROW_H / 2 + 4)
     .text((d) => d.race);
 
@@ -209,7 +208,6 @@ function renderDifferenceChart() {
     .attr("height", ROW_H)
     .attr("fill", "transparent")
     .attr("pointer-events", "all")
-    .style("cursor", "help")
     .on("mousemove", showDifferenceTooltip)
     .on("mouseleave", hideDifferenceTooltip);
 
