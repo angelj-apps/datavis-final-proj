@@ -1,4 +1,4 @@
-"""Collect Polymarket.com Senate race price history for the existing states."""
+"""Fetch Polymarket Senate odds history; write data/senate_odds_history.json (.csv optional)."""
 
 from __future__ import annotations
 

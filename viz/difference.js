@@ -1,5 +1,8 @@
 /* global d3 */
 
+// Nov 2 snapshot: two bars per race (Silver vs Polymarket), D minus R.
+// Numbers are typed in below — not pulled live from the history json.
+
 const DIFFERENCE_DATA = [
   { race: "Alaska Senate", chamber: "senate", silver: 2.63, poly: 45 },
   { race: "Iowa Senate", chamber: "senate", silver: 0.7, poly: 0.5 },
@@ -46,6 +49,7 @@ const AXIS_H = 48;
 const LABEL_W = 150;
 const PAD_R = 48;
 
+// Stack Senate then House rows and return y for each bar group.
 function layoutDifferenceRows(rows) {
   const items = [];
   let y = 0;
@@ -67,6 +71,7 @@ function layoutDifferenceRows(rows) {
   return { items, bodyHeight: y };
 }
 
+// Show Silver and Polymarket D−R values for the hovered race.
 function showDifferenceTooltip(event, race) {
   const tooltip = els.tooltip;
   tooltip.replaceChildren();
@@ -106,10 +111,12 @@ function showDifferenceTooltip(event, race) {
   tooltip.style.top = `${top}px`;
 }
 
+// Hide the Nov 2 chart tooltip.
 function hideDifferenceTooltip() {
   els.tooltip.classList.remove("visible");
 }
 
+// ---- horizontal bars (d3.scaleLinear, join rects) ----
 function renderDifferenceChart() {
   const host = document.querySelector("#difference-chart");
   host.innerHTML = "";
@@ -223,10 +230,11 @@ function renderDifferenceChart() {
     .attr("x", LABEL_W + plotWidth / 2)
     .attr("y", TOP + bodyHeight + AXIS_H - 4)
     .attr("text-anchor", "middle")
-    .text("Margin of Victory (Democrat % - Republican %)");
+    .text("Democrat minus Republican (percentage points)");
 }
 
 renderDifferenceChart();
+// redraw on resize (debounced)
 let differenceResizeTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(differenceResizeTimer);

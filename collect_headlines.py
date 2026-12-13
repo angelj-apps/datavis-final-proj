@@ -335,17 +335,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.odds is None:
-        args.odds = (
-            Path("data/house_odds_history.json")
-            if args.chamber == "house"
-            else Path("data/senate_odds_history.json")
-        )
+        args.odds = Path("data/senate_odds_history.json")
+    # The viz only loads this file (Senate day-click panel).
     if args.out is None:
-        args.out = (
-            Path("data/house_headlines.json")
-            if args.chamber == "house"
-            else Path("data/headlines.json")
-        )
+        args.out = Path("data/headlines.json")
 
     states = load_states(args.odds, args.states)
     if not states:

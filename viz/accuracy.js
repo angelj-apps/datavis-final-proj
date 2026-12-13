@@ -1,5 +1,19 @@
 /* global d3 */
 
+// “Who was right longer” - ~330 loc. Two horizontal strips per race
+// (Silver Bulletin, then Polymarket). Colored runs = that source’s favorite
+// (higher D vs R) matched the resolved winner that day.
+//
+// Roughly what the lines are doing:
+//   loadAccuracyData  - join silver csv, odds json, and race_results_2026.json
+//                         into per-day D/R maps for each race
+//   forecastRuns      - for each day, correct / incorrect / missing; merge
+//                         adjacent days with the same status into one rect
+//   renderAccuracyChart - labels, d3 scales, draw segments, axis, tooltips
+//   constants         - state names, day list Sep 1–Nov 3, layout spacing
+//
+// Paired with the main odds chart in app.js; Nov 2 bars are in difference.js.
+
 const START = "2026-09-01";
 const END = "2026-11-03";
 const STATE_NAMES = {
@@ -27,10 +41,12 @@ const DAYS = d3.utcDay
   .map(d3.utcFormat("%Y-%m-%d"));
 const DATE_FORMAT = d3.utcFormat("%b %-d");
 
+// Lookup key for one race on one calendar day.
 function mapKey(race, day) {
   return `${race}|${day}`;
 }
 
+// ---- load csv/json, key forecasts by "race|YYYY-MM-DD" ----
 function loadAccuracyData() {
   return Promise.all([
     d3.csv("../data/silver_bulletin.csv"),
@@ -90,6 +106,9 @@ function loadAccuracyData() {
   });
 }
 
+// Merge consecutive days with the same status into one rectangle.
+// Correct = that day's favorite matches race_results_2026.json.
+// Optional: treat Polymarket as missing when Silver has no number that day.
 function forecastRuns(race, track, data, grayPolyWhenSilverMissing) {
   const runs = [];
   for (const day of DAYS) {
@@ -130,6 +149,7 @@ function forecastRuns(race, track, data, grayPolyWhenSilverMissing) {
   return runs;
 }
 
+// Y positions: Senate header, then races, then House.
 function layoutRows(races) {
   const headers = [];
   const rows = [];
@@ -149,10 +169,12 @@ function layoutRows(races) {
   return { headers, rows, height: y };
 }
 
+// Axis tick like "Sep 1".
 function dateLabel(day) {
   return DATE_FORMAT(new Date(`${day}T00:00:00Z`));
 }
 
+// Race name, candidates, and actual winner on hover.
 function showTooltip(event, race, results) {
   const tooltip = document.querySelector("#tooltip");
   const label = (candidate) => `${candidate.name} (${candidate.party})`;
@@ -177,6 +199,7 @@ function showTooltip(event, race, results) {
   tooltip.style.top = `${top}px`;
 }
 
+// ---- draw strips (d3.scaleLinear + join rects) ----
 function renderAccuracyChart(data) {
   const host = document.querySelector("#accuracy-chart");
   host.replaceChildren();
@@ -282,7 +305,7 @@ function renderAccuracyChart(data) {
     .attr("x", labelWidth + plotWidth / 2)
     .attr("y", height)
     .attr("text-anchor", "middle")
-    .text("Dates with Correct Forecasts");
+    .text("Date (Sep 1 – Nov 3, 2026)");
 
   svg
     .selectAll(".race-label")
@@ -301,6 +324,7 @@ function renderAccuracyChart(data) {
     );
 }
 
+// debounce resize; redraw when the gray-poly checkbox changes
 const accuracyHost = document.querySelector("#accuracy-chart");
 const grayPolyToggle = document.querySelector("#gray-poly-without-silver");
 let accuracyData;

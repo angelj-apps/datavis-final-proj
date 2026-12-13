@@ -1,4 +1,4 @@
-"""Collect Polymarket.com House race price history for the existing districts."""
+"""Fetch Polymarket House odds history; write data/house_odds_history.json (.csv optional)."""
 
 from __future__ import annotations
 
