@@ -3,31 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Polymarket — odds over time</title>
+    <title>Who called 2026 first: Silver Bulletin vs Polymarket</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=10" />
+    <link rel="stylesheet" href="./style.css?v=11" />
   </head>
   <body>
     <main class="shell">
-      <header class = "main-header">Comparing 2026 Midterm Forecasting between Silver Bulletin and Polymarket
+      <header class="page-header">
+        <h1 class="main-header">
+          Who called the 2026 midterms first: Silver Bulletin vs Polymarket
+        </h1>
+        <p class="byline">Joelle Weng and Angelique Jarufe</p>
+        <p class="intro">
+          Prediction markets and poll aggregators both assign a chance that a
+          Democrat or Republican wins a race. This page asks three questions:
+          how did those forecasts move from September 1 through November 4, 2026;
+          how far apart were they on the last full day before the election; and
+          which source named the eventual winner on more days? All three charts
+          are drawn with D3 from the same set of Senate and House races.
+        </p>
       </header>
-      <br>
       <hr class="section-divider" />
-      <br>
       <header class="topline">
         <div>
-          <h1 class="section-title">Odds over time</h1>
+          <h2 class="section-title">Odds over time</h2>
           <p class="sub">
-            <br>Daily odds pulled from Polymarket and Silver Bulletin, Sep 1–Nov 4. 
-            <br>For Senate races, click to see headlines from that day.
-          
+            Lines show implied win probability (0–100%) by calendar day in
+            Eastern Time. Party color is categorical (Democrat / Republican);
+            Silver Bulletin uses a second pair of hues so you can tell the two
+            sources apart. Pick a race, then click a Senate day for headlines
+            from that date.
           </p>
-          
         </div>
         <div class="controls">
           <label for="race-select">Race</label>
@@ -37,7 +48,7 @@
 
       <div class="workspace" id="workspace">
         <section class="panel chart-panel" aria-label="Odds chart">
-          <h2 id="chart-title" class="chart-title"></h2>
+          <h3 id="chart-title" class="chart-title"></h3>
           <div class="meta">
             <div id="legend" class="legend"></div>
           </div>
@@ -69,14 +80,14 @@
 <hr class="section-divider" />
 
       <section class="difference-section" aria-labelledby="difference-title">
-        <h1 id="difference-title" class="section-title">Graphing Confidence</h2>
-        <br>
+        <h2 id="difference-title" class="section-title">Graphing confidence, The Day Before (Nov. 2)</h2>
         <p class="sub">
-    
-          This uses the numbers from Nov 2 to graph Democrat % minus Republican % for each race.
-          <br>For Silver Bulletin, this represents a predicted margin of victory for the Democrat. For Polymarket, this measures the confidence of the market.
-
-        
+          One snapshot, November 2. Each race has two bars: Democrat minus
+          Republican, in percentage points. Silver Bulletin is a vote-share
+          margin (small numbers). Polymarket is a probability gap (often much
+          larger). They share an axis so you can compare sign and rank, not
+          because the units are the same quantity. Zero is a toss-up; positive
+          favors the Democrat.
         </p>
         <div class="panel difference-panel">
           <div class="difference-legend">
@@ -92,14 +103,14 @@
       
 
       <section class="accuracy-section" aria-labelledby="accuracy-title">
-        <h2 id="accuracy-title" class="section-title">Correct Forecasts Over Time</h2>
-    
+        <h2 id="accuracy-title" class="section-title">Correct forecasts over time</h2>
         <p class="sub">
-           <br>
-          This chart graphs when each forecaster prediction matched the actual outcome, from Sep 1 to Nov 3.
-         <br> Note: Silver Bulletin did not start forecasting some House races until after Sep 1, so gray spans indicate
-         that there was no forecast available. 
-         <br>Select the checkbox to gray out Polymarket whenver Silver Bulletin data was unavailable. 
+          Each race is two tracks (Silver Bulletin on top, Polymarket below).
+          Color marks a day when that source’s favorite—the higher of D vs R—
+          matched the resolved winner. Blank is an incorrect favorite. Gray is
+          no forecast. Length of a colored run is “how long they were right.”
+          Check the box to gray Polymarket on days Silver Bulletin had no
+          reading, so the tracks only compare overlapping dates.
         </p>
         <div class="panel accuracy-panel">
           <div class="accuracy-toolbar">
@@ -123,13 +134,49 @@
       <div class="footer-nav">
         <p id="status" class="status" role="status"></p>
       </div>
+
+      <footer class="sources">
+        <h2 class="sources-title">Data sources</h2>
+        <ul>
+          <li>
+            Polymarket public Gamma and Data APIs: 3-hour win probabilities in
+            <code>data/senate_odds_history.json</code> and
+            <code>data/house_odds_history.json</code> (Sep 1–Nov 4, 2026, ET).
+          </li>
+          <li>
+            Silver Bulletin daily D/R averages in
+            <code>data/silver_bulletin.csv</code>.
+          </li>
+          <li>
+            Resolved winners from settled Polymarket race-winner markets
+            (<code>data/race_results_2026.json</code>, checked Dec 12, 2026).
+          </li>
+          <li>
+            Senate day-click headlines from Google News RSS
+            (<code>data/headlines.json</code>).
+          </li>
+        </ul>
+        <h2 class="sources-title">Libraries and code help</h2>
+        <ul>
+          <li>
+            <a href="https://d3js.org">D3.js v7.9.0</a> (Mike Bostock / Observable):
+            scales, axes, data joins, and SVG for every chart on this page.
+            Loaded from jsDelivr as <code>d3@7.9.0</code>.
+          </li>
+          <li>
+            <a href="https://stackoverflow.com">Stack Overflow</a>: D3 join/update
+            pattern, time and linear scales, tooltips, and redrawing on window
+            resize.
+          </li>
+        </ul>
+      </footer>
     </main>
 
     <div id="tooltip" class="tooltip" role="tooltip"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-    <script src="./app.js?v=4"></script>
-    <script src="./difference.js?v=3"></script>
-    <script src="./accuracy.js?v=1"></script>
+    <script src="./app.js?v=6"></script>
+    <script src="./difference.js?v=5"></script>
+    <script src="./accuracy.js?v=3"></script>
   </body>
 </html>

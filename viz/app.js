@@ -1,5 +1,18 @@
 /* global d3 */
 
+// This file is quite long (~800 loc) because it is the whole first viz, not
+// just a D3 line() call. Pick a race, hover a day, click Senate days for
+// headlines, overlay Silver Bulletin when we can match the race.
+//
+// Roughly what the lines are doing:
+//   dates / helpers     — calendar day in Eastern Time, dropdown, legend fade
+//   headlines panel     — open/close and fill the list when you click a day
+//   renderChart         — most of the file: scales, axes, Polymarket + Silver
+//                         lines, hover band, tooltip HTML
+//   main()              — load json/csv, then first paint
+//
+// The other two charts live in difference.js and accuracy.js.
+
 const ODDS_URLS = [
   "../data/senate_odds_history.json",
   "../data/house_odds_history.json",
@@ -17,8 +30,13 @@ const PARTY_COLOR = {
 const parseTime = d3.isoParse;
 const ET = "America/New_York";
 
-/** YYYY-MM-DD in Eastern Time (matches the odds timestamps). */
-function dayKeyET(date) {
+// ---- dates ----
+// Odds timestamps include an offset (e.g. 2026-09-01T02:00:00-04:00).
+// We treat the YYYY-MM-DD prefix as the calendar day. Hover still asks
+// Intl for New York's date so the mouse maps to that same day.
+
+function dayKey(date) {
+  if (typeof date === "string") return date.slice(0, 10);
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: ET,
     year: "numeric",
@@ -27,65 +45,22 @@ function dayKeyET(date) {
   }).format(date);
 }
 
-function etHour(date) {
-  return Number(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: ET,
-      hour: "numeric",
-      hourCycle: "h23",
-    }).format(date),
-  );
+function nextDay(key) {
+  const d = new Date(`${key}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
 }
 
-/** UTC instant for 00:00 America/New_York on YYYY-MM-DD. */
-function etMidnight(dayKey) {
-  for (const off of ["-04:00", "-05:00"]) {
-    const dt = new Date(`${dayKey}T00:00:00${off}`);
-    if (Number.isNaN(dt.getTime())) continue;
-    if (dayKeyET(dt) === dayKey && etHour(dt) === 0) return dt;
-  }
-  // Fallback: iterate offset so wall-clock midnight round-trips
-  const [y, m, d] = dayKey.split("-").map(Number);
-  let t = Date.UTC(y, m - 1, d, 5, 0, 0);
-  for (let i = 0; i < 5; i += 1) {
-    const parts = Object.fromEntries(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: ET,
-        hourCycle: "h23",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      })
-        .formatToParts(new Date(t))
-        .filter((p) => p.type !== "literal")
-        .map((p) => [p.type, p.value]),
-    );
-    const asUTC = Date.UTC(
-      +parts.year,
-      +parts.month - 1,
-      +parts.day,
-      +parts.hour,
-      +parts.minute,
-      +parts.second,
-    );
-    t = Date.UTC(y, m - 1, d, 0, 0, 0) - (asUTC - t);
-  }
-  return new Date(t);
+// Midnight in New York. 2026 DST ended Nov 1, so we switch offset then.
+function dayStart(key) {
+  const off = key >= "2026-11-01" ? "-05:00" : "-04:00";
+  return new Date(`${key}T00:00:00${off}`);
 }
 
-function nextDayKey(dayKey) {
-  const noonUtc = new Date(`${dayKey}T12:00:00Z`);
-  noonUtc.setUTCDate(noonUtc.getUTCDate() + 1);
-  return noonUtc.toISOString().slice(0, 10);
-}
-
-function dayBoundsET(dateOrKey) {
-  const key = typeof dateOrKey === "string" ? dateOrKey : dayKeyET(dateOrKey);
-  const start = etMidnight(key);
-  const end = etMidnight(nextDayKey(key));
+function dayRange(dateOrKey) {
+  const key = dayKey(dateOrKey);
+  const start = dayStart(key);
+  const end = dayStart(nextDay(key));
   return {
     key,
     start,
@@ -94,25 +69,22 @@ function dayBoundsET(dateOrKey) {
   };
 }
 
-function etTickValues(start, end, maxTicks) {
+function dayTicks(start, end, every) {
   const values = [];
-  let key = dayKeyET(start);
-  const endKey = dayKeyET(end);
-
-  while (key <= endKey) {
-    values.push(etMidnight(key));
-    key = nextDayKey(key);
+  let key = dayKey(start);
+  const last = dayKey(end);
+  while (key <= last) {
+    values.push(dayStart(key));
+    key = nextDay(key);
   }
-
-  const step = maxTicks;
-  const ticks = values.filter((_, index) => index % step === 0);
+  const ticks = values.filter((_, i) => i % every === 0);
   if (ticks.at(-1)?.getTime() !== values.at(-1)?.getTime()) {
     ticks.push(values.at(-1));
   }
   return ticks;
 }
 
-function dayLabelFormat(date) {
+function formatDayLong(date) {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: ET,
     weekday: "long",
@@ -122,7 +94,7 @@ function dayLabelFormat(date) {
   }).format(date);
 }
 
-function axisDayFormat(date) {
+function formatDayShort(date) {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: ET,
     month: "short",
@@ -153,21 +125,24 @@ const state = {
   selected: null,
   selectedDay: null, // Date at local noon proxy; compared via day key
   headlines: null, // full payload races map
-  /** Which series are fully visible; unchecked legend items fade to FADED_OPACITY. */
-  visible: {},
+  visible: {}, // legend checkboxes; false = faded, not removed
 };
 
+// Fade instead of hiding so the axes stay the same while you isolate a line.
 const FADED_OPACITY = 0.18;
 
+// True unless the legend checkbox for this series is off.
 function seriesVisible(key) {
   return state.visible[key] !== false;
 }
 
+// Turn a series on/off from the legend, then fade the matching paths.
 function setSeriesVisible(key, on) {
   state.visible[key] = on;
   applySeriesVisibility();
 }
 
+// Set opacity on chart paths + legend items from state.visible.
 function applySeriesVisibility() {
   d3.select(els.chart)
     .selectAll("[data-series-key]")
@@ -183,14 +158,17 @@ function applySeriesVisibility() {
     });
 }
 
+// CSS color for D / R / I.
 function partyColor(party) {
   return PARTY_COLOR[party] || "var(--other)";
 }
 
+// Max market volume in a race (used to sort the dropdown).
 function raceVolume(points) {
   return d3.max(points, (d) => d.market_volume || 0) || 0;
 }
 
+// Unique Senate/House races from the odds points, Senate first.
 function buildRaceIndex(points) {
   const byState = d3.group(points, (d) => d.state);
   const races = [];
@@ -213,38 +191,19 @@ function buildRaceIndex(points) {
   return races;
 }
 
+// 0–1 probability as "48.1%".
 function formatOdds(v) {
   return `${(v * 100).toFixed(1)}%`;
 }
 
-function formatWhen(date) {
-  return d3.timeFormat("%a %b %-d, %-I:%M %p")(date);
-}
-
-function toDayKey(date) {
-  return dayKeyET(date);
-}
-
-/** Snap any instant to that ET calendar day's midpoint. */
-function calendarDay(date) {
-  return dayBoundsET(date).mid;
-}
-
-function midnightForDate(date) {
-  return etMidnight(dayKeyET(date));
-}
-
-function dayAnchor(day) {
-  return dayBoundsET(day).mid;
-}
-
+// One odds point per candidate for a given day (nearest timestamp that day).
 function oddsForDay(series, day) {
-  const { key, mid } = dayBoundsET(day);
+  const { key, mid } = dayRange(day);
   const anchor = mid.getTime();
 
   return series
     .map((s) => {
-      const onDay = s.values.filter((pt) => toDayKey(pt.date) === key);
+      const onDay = s.values.filter((pt) => dayKey(pt.date) === key);
       let pt = null;
       if (onDay.length) {
         pt = onDay.reduce((best, cur) =>
@@ -268,11 +227,13 @@ function oddsForDay(series, day) {
     .sort((a, b) => b.odds - a.odds);
 }
 
+// Footer status text (errors get a CSS class).
 function setStatus(message, isError = false) {
   els.status.textContent = message || "";
   els.status.classList.toggle("error", Boolean(isError));
 }
 
+// Fill the race <select> (Senate / House groups). Default Iowa Senate.
 function populateDropdown(races, preferred = "Iowa") {
   els.raceSelect.innerHTML = "";
   for (const chamber of ["senate", "house"]) {
@@ -296,9 +257,11 @@ function populateDropdown(races, preferred = "Iowa") {
   }
 }
 
+// ---- legend (checkboxes <-> data-series-key on the paths) ----
 function renderLegend(series, { showSilver = false } = {}) {
   els.legend.innerHTML = "";
 
+  // One legend checkbox; data-series-key matches the SVG path.
   function addToggle(key, color, label) {
     if (state.visible[key] === undefined) state.visible[key] = true;
     const item = document.createElement("label");
@@ -339,6 +302,7 @@ function renderLegend(series, { showSilver = false } = {}) {
   }
 }
 
+// Group odds points into one line per candidate for the selected race.
 function seriesForRace(raceKey) {
   const rows = state.points.filter((d) => d.state === raceKey);
   const byCandidate = d3.group(rows, (d) => d.politician);
@@ -347,7 +311,7 @@ function seriesForRace(raceKey) {
     const sorted = values
       .map((d) => ({
         ...d,
-        date: midnightForDate(parseTime(d.timestamp)),
+        date: parseTime(d.timestamp),
       }))
       .filter((d) => d.date && d.odds != null)
       .sort((a, b) => a.date - b.date);
@@ -364,15 +328,18 @@ function seriesForRace(raceKey) {
   });
 }
 
+// Headlines were collected for Senate races only.
 function hasHeadlines(raceKey) {
   return state.races.find((race) => race.key === raceKey)?.chamber === "senate";
 }
 
+// Slide the headlines panel in/out (CSS grid on #workspace).
 function setHeadlinesOpen(open) {
   els.workspace.classList.toggle("is-open", open);
   els.headlinesPanel.setAttribute("aria-hidden", open ? "false" : "true");
 }
 
+// Wait for the panel animation, then run fn (usually a chart redraw).
 function afterLayout(fn) {
   // Wait for CSS grid/slide transition so chart width is final
   requestAnimationFrame(() => {
@@ -382,6 +349,7 @@ function afterLayout(fn) {
   });
 }
 
+// Close the panel and redraw the chart at full width.
 function closeHeadlines() {
   state.selectedDay = null;
   setHeadlinesOpen(false);
@@ -390,18 +358,19 @@ function closeHeadlines() {
   });
 }
 
+// ---- click a day -> headlines panel ----
 function showHeadlinesForDay(dayDate) {
   const raceKey = state.selected;
   if (!hasHeadlines(raceKey)) return;
 
   state.selectedDay = dayDate;
-  const key = toDayKey(dayDate);
+  const key = dayKey(dayDate);
   const cell = state.headlines?.[raceKey]?.[key];
   const wasOpen = els.workspace.classList.contains("is-open");
 
   setHeadlinesOpen(true);
   const raceMeta = state.races.find((r) => r.key === raceKey);
-  els.headlinesTitle.textContent = `${raceMeta?.label || raceKey} — ${dayLabelFormat(dayDate)}`;
+  els.headlinesTitle.textContent = `${raceMeta?.label || raceKey} — ${formatDayLong(dayDate)}`;
   els.headlinesList.innerHTML = "";
 
   if (!cell || !(cell.headlines || []).length) {
@@ -442,6 +411,7 @@ function showHeadlinesForDay(dayDate) {
   else afterLayout(redraw);
 }
 
+// ---- draw the line chart (d3.scaleTime, d3.line, join) ----
 function renderChart(raceKey, silver = state.silver) {
   const series = seriesForRace(raceKey);
   const race = state.races.find((item) => item.key === raceKey);
@@ -465,8 +435,8 @@ function renderChart(raceKey, silver = state.silver) {
   els.chartTitle.textContent =
     `${raceKey} ${chamber}${candidateNames ? `: ${candidateNames}` : ""}`;
 
-  // will use last name of Dem politician as key to find
-  // corresponding probability in silver_bulletin.csv
+  // Silver csv has no Polymarket slug — match on the Democrat's last name.
+  // avg_D / avg_R were scaled to 0–1 when we loaded the csv.
   const dem = series.find((s) => s.party === "D") || series[0];
   const d_lastname = (dem?.politician || "").split(" ").at(-1) || "";
   const silver_race = silver.filter((d) => d.d_name.includes(d_lastname));
@@ -482,16 +452,16 @@ function renderChart(raceKey, silver = state.silver) {
   const allPoints = series.flatMap((s) => s.values);
   const width = Math.max(280, els.chart.clientWidth || 640);
   const height = Math.max(200, els.chart.clientHeight || Math.round(width * 0.42));
-  const margin = { top: 10, right: 0, bottom: 32, left: 40 };
+  const margin = { top: 10, right: 8, bottom: 44, left: 52 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
   const lastPointDate = d3.max(allPoints, (d) => d.date);
-  const chartEnd = etMidnight(nextDayKey(dayKeyET(lastPointDate)));
+  const chartEnd = dayStart(nextDay(dayKey(lastPointDate)));
 
-  // scaleTime + ET day bounds so the hover band matches axis calendar days
+  // d3.scaleTime: hover band uses the same ET days as the axis ticks.
   const x = d3
     .scaleTime()
-    .domain([etMidnight("2026-09-01"), chartEnd])
+    .domain([dayStart("2026-09-01"), chartEnd])
     .range([0, innerWidth]);
 
   const y = d3.scaleLinear().domain([0, 1]).nice().range([innerHeight, 0]);
@@ -526,13 +496,13 @@ function renderChart(raceKey, silver = state.silver) {
     .call(
       d3
         .axisBottom(x)
-        .tickValues(etTickValues(
+        .tickValues(dayTicks(
           x.domain()[0],
           lastPointDate,
           8,
         ))
 
-        .tickFormat(axisDayFormat)
+        .tickFormat(formatDayShort)
     );
 
   g.append("g")
@@ -543,6 +513,22 @@ function renderChart(raceKey, silver = state.silver) {
         .ticks(5)
         .tickFormat((d) => `${Math.round(d * 100)}%`),
     );
+
+  // axis titles (units on y)
+  g.append("text")
+    .attr("class", "axis-label")
+    .attr("transform", "rotate(-90)")
+    .attr("x", -innerHeight / 2)
+    .attr("y", -40)
+    .attr("text-anchor", "middle")
+    .text("Win probability (%)");
+
+  g.append("text")
+    .attr("class", "axis-label")
+    .attr("x", innerWidth / 2)
+    .attr("y", innerHeight + 36)
+    .attr("text-anchor", "middle")
+    .text("Date (America/New_York)");
 
   const line = d3
     .line()
@@ -608,8 +594,9 @@ function renderChart(raceKey, silver = state.silver) {
     .attr("y2", innerHeight)
     .style("opacity", 0);
 
+  // Vertical band on the hovered/clicked ET day.
   function placeGuide(day, { pinned = false } = {}) {
-    const { start, end, mid } = dayBoundsET(day);
+    const { start, end, mid } = dayRange(day);
     const xPos = x(start);
     const x0 = Math.max(0, x(start));
     const x1 = Math.min(innerWidth, x(end));
@@ -639,6 +626,7 @@ function renderChart(raceKey, silver = state.silver) {
     placeGuide(state.selectedDay, { pinned: true });
   }
 
+  // Fill #tooltip with Polymarket + Silver numbers for that day.
   function showTooltip(event, day) {
     const rows = oddsForDay(series, day);
     if (!rows.length) return;
@@ -649,7 +637,7 @@ function renderChart(raceKey, silver = state.silver) {
     placeGuide(day, {
       pinned:
         state.selectedDay &&
-        toDayKey(state.selectedDay) === toDayKey(day),
+        dayKey(state.selectedDay) === dayKey(day),
     });
 
     const partyOrder = { D: 0, R: 1, I: 2 };
@@ -671,11 +659,11 @@ function renderChart(raceKey, silver = state.silver) {
       })
       .join("");
 
-    const dayKey = toDayKey(day);
-    const silverOnDay = silver_race.filter((d) => toDayKey(d.date) === dayKey);
+    const key = dayKey(day);
+    const silverOnDay = silver_race.filter((d) => dayKey(d.date) === key);
     let silverPt = null;
     if (silverOnDay.length) {
-      const anchor = dayBoundsET(day).end.getTime();
+      const anchor = dayRange(day).end.getTime();
       silverPt = silverOnDay.reduce((best, cur) =>
         Math.abs(cur.date - anchor) < Math.abs(best.date - anchor) ? cur : best,
       );
@@ -705,7 +693,7 @@ function renderChart(raceKey, silver = state.silver) {
       : "";
 
     els.tooltip.innerHTML = `
-      <div class="when">${dayLabelFormat(day)}</div>
+      <div class="when">${formatDayLong(day)}</div>
       ${headlineCta}
       ${polyRows}
       ${silverRows}
@@ -723,6 +711,7 @@ function renderChart(raceKey, silver = state.silver) {
     els.tooltip.style.top = `${top}px`;
   }
 
+  // Hide tooltip; keep the band if the day is pinned from a click.
   function hideTooltip() {
     els.tooltip.classList.remove("visible");
     if (state.selectedDay) {
@@ -739,24 +728,25 @@ function renderChart(raceKey, silver = state.silver) {
     .attr("height", innerHeight)
     .on("mousemove", (event) => {
       const [mx] = d3.pointer(event);
-      const day = calendarDay(x.invert(mx));
+      const day = dayRange(x.invert(mx)).mid;
       showTooltip(event, day);
     })
     .on("mouseleave", hideTooltip)
     .on("click", (event) => {
       const [mx] = d3.pointer(event);
-      const day = calendarDay(x.invert(mx));
-      // pin using the same day/anchor as the hover guide
+      const day = dayRange(x.invert(mx)).mid;
       placeGuide(day, { pinned: true });
       if (hasHeadlines(raceKey)) showHeadlinesForDay(day);
     });
 }
 
+// Redraw after the window size changes.
 function onResize() {
   if (state.selected) renderChart(state.selected);
 }
 
 
+// ---- load data (d3.json / d3.csv) then first paint ----
 async function main() {
   setStatus("Loading Polymarket Senate odds…");
   try {
@@ -770,8 +760,9 @@ async function main() {
       throw new Error("No odds files loaded");
     }
 
+    // Silver avg_* is like 48.1 (percent). Divide to 0–1 so it shares the y-scale.
     state.silver = await d3.csv("../data/silver_bulletin.csv", d=> ({
-      date: etMidnight(d.date),
+      date: dayStart(d.date),
       id: d.id,
       chamber: d.group,
       d_name: d.cand_D,
@@ -779,9 +770,7 @@ async function main() {
       d_prob: +Math.round(10 * d.avg_D) / 1000,
       r_prob: +Math.round(10 * d.avg_R) / 1000,
     }));
-    
-  
-  
+
     state.points = oddsLoaded.flatMap((payload) => payload.points || []);
     state.races = buildRaceIndex(state.points);
     state.headlines = {};
@@ -791,7 +780,7 @@ async function main() {
     if (!Object.keys(state.headlines).length) state.headlines = null;
 
     populateDropdown(state.races, "Iowa");
-    // Defer first paint until flex layout gives #chart a real height
+    // wait one frame so #chart has a real width/height
     requestAnimationFrame(() => renderChart(state.selected));
 
     if (!state.headlines) {
@@ -818,6 +807,7 @@ async function main() {
       if (event.key === "Escape") closeHeadlines();
     });
 
+    // debounce resize so we don't redraw on every pixel (common D3 pattern)
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);

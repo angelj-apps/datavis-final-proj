@@ -55,14 +55,81 @@ body {
   flex: 0 0 auto;
 }
 
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+}
+
 .main-header{
   font-family: 'Space Mono', monospace;
   font-weight: 600;
   font-size: 2rem;
   letter-spacing: -0.02em;
-  line-height: 1.5;
+  line-height: 1.35;
   margin: 0;
   color: #ffffff;
+}
+
+.byline {
+  margin: 0;
+  color: var(--pink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.intro {
+  margin: 0.15rem 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 52rem;
+  line-height: 1.65;
+}
+
+.sources {
+  margin: 1.5rem 0 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.sources-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sources .sources-title + ul + .sources-title {
+  margin-top: 1rem;
+}
+
+.sources a {
+  color: var(--sdem);
+}
+
+.sources ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.sources li {
+  margin: 0.2rem 0;
+}
+
+.sources code {
+  font-size: 0.78em;
+}
+
+#chart .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .sub {

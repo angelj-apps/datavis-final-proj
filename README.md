@@ -22,9 +22,9 @@ On Vercel the site is static. `/` redirects to `/viz/`.
 | --- | --- |
 | `data/senate_odds_history.json` | Senate market prices, about every 3 hours |
 | `data/house_odds_history.json` | House prices for the same window |
-| `data/headlines.json` | Senate headlines |
-| `data/house_headlines.json` | House headlines, if collected |
-| `data/nyt_*_polls_2026.json` | New York Times 2026 polls (CC BY 4.0). Not drawn on the chart |
+| `data/silver_bulletin.csv` | Daily Silver Bulletin D/R averages |
+| `data/headlines.json` | Senate headlines (day click on the odds chart) |
+| `data/race_results_2026.json` | Resolved winners for the accuracy chart |
 
 The collectors are restricted to the House districts and Senate states already represented in the existing odds datasets. History uses Polymarket’s `max` interval with 3-hour buckets, then filters points to the requested dates.
 
